@@ -1,7 +1,7 @@
 Week 3 Report
 
 - Project: AntsFlow2D
-- Period: July 24, 2026 - August 1, 2026
+- Period: July 24, 2026 - July 31, 2026
 - Internship content: Expanding the level creation workflow, improving editor-side tooling, extending the color system, and documenting Week 3 progress for the 2D puzzle game Ants Flow on the Unity platform.
 
 1. Weekly Objectives
