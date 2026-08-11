@@ -55,31 +55,12 @@ public class BlockCell : MonoBehaviour
 
     public void UpdateVisual()
     {
-        if(spriteRenderer == null) return;
-        switch (color)
+        if (spriteRenderer == null)
         {
-            case AntColor.Red:
-                spriteRenderer.color = UnityEngine.Color.red;
-                break;
-            case AntColor.Blue:
-                spriteRenderer.color = UnityEngine.Color.blue;
-                break;
-            case AntColor.Green:
-                spriteRenderer.color = UnityEngine.Color.green;
-                break;
-            case AntColor.Yellow:
-                spriteRenderer.color = UnityEngine.Color.yellow;
-                break;
-            case AntColor.Purple:
-                spriteRenderer.color = new UnityEngine.Color(0.5f, 0f, 0.5f);
-                break;
-            case AntColor.White:
-                spriteRenderer.color = UnityEngine.Color.white;
-                break;
-
-            case AntColor.Pink:
-                spriteRenderer.color = new UnityEngine.Color(1f, 0.75f, 0.8f);
-                break;
+            return;
         }
+
+        spriteRenderer.color =
+            MapColorTokenUtility.GetDisplayColor(color);
     }
 }

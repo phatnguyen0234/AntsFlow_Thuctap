@@ -16,6 +16,9 @@ public class MapManager : MonoBehaviour
     [SerializeField] private BlockCell blockCellPrefab;
     private GridNode[,] grid;
     [SerializeField] private int mapYOffset = 6;
+    [SerializeField, Range(0.1f, 1f)]
+    private float blockFillRatio = 0.86f;
+
 
     public void InitializeMap()
     {
@@ -68,95 +71,6 @@ public class MapManager : MonoBehaviour
         return worldPath;
     }
 
-    private void DebugGridOrigin()
-    {
-        Debug.Log("GridOrigin world = " + gridOrigin.position);
-
-        Vector3 grid00World = GridToWorld(0, 0);
-        Debug.Log("GridToWorld(0,0) = " + grid00World);
-
-        GridNode originNode = WorldToGrid(gridOrigin.position);
-        if (originNode == null)
-        {
-            Debug.Log("WorldToGrid(gridOrigin.position) = null");
-        }
-        else
-        {
-            Debug.Log("WorldToGrid(gridOrigin.position) = (" + originNode.X + ", " + originNode.Y + ")");
-        }
-    }
-    private void DebugWorldToGrid()
-    {
-        if (waitingSlotPoints != null && waitingSlotPoints.Length > 0 && waitingSlotPoints[0] != null)
-        {
-            GridNode waitingNode = WorldToGrid(waitingSlotPoints[0].position);
-            if (waitingNode != null)
-            {
-                Debug.Log("WaitingSlot_0 -> (" + waitingNode.X + ", " + waitingNode.Y + ")");
-            }
-            else
-            {
-                Debug.Log("WaitingSlot_0 -> null");
-            }
-        }
-
-        if (holeTarget != null)
-        {
-            GridNode holeNode = WorldToGrid(holeTarget.position);
-            if (holeNode != null)
-            {
-                Debug.Log("HoleTarget -> (" + holeNode.X + ", " + holeNode.Y + ")");
-            }
-            else
-            {
-                Debug.Log("HoleTarget -> null");
-            }
-        }
-
-        if (blockCells != null && blockCells.Count > 0 && blockCells[0] != null)
-        {
-            GridNode blockNode = WorldToGrid(blockCells[0].transform.position);
-            if (blockNode != null)
-            {
-                Debug.Log("BlockCell_0 -> (" + blockNode.X + ", " + blockNode.Y + ")");
-            }
-            else
-            {
-                Debug.Log("BlockCell_0 -> null");
-            }
-        }
-    }
-
-    private void DebugFindPath()
-    {
-        if (waitingSlotPoints == null || waitingSlotPoints.Length == 0 || waitingSlotPoints[0] == null)
-        {
-            Debug.Log("DebugFindPath: WaitingSlot_0 is missing.");
-            return;
-        }
-
-        if (blockCells == null || blockCells.Count == 0 || blockCells[0] == null)
-        {
-            Debug.Log("DebugFindPath: BlockCell_0 is missing.");
-            return;
-        }
-
-        List<GridNode> pathToBlock = FindPath(waitingSlotPoints[0].position, blockCells[0].transform.position);
-
-        if (pathToBlock == null || pathToBlock.Count == 0)
-        {
-            Debug.Log("DebugFindPath: No path found from WaitingSlot_0 to BlockCell_0.");
-            return;
-        }
-
-        Debug.Log("DebugFindPath: Path count = " + pathToBlock.Count);
-
-        foreach (GridNode node in pathToBlock)
-        {
-            Debug.Log("Path node -> (" + node.X + ", " + node.Y + ")");
-        }
-    }
-
     public void BuildGrid()
     {
         grid = new GridNode[width, height];
@@ -204,6 +118,15 @@ public class MapManager : MonoBehaviour
                 Quaternion.identity,
                 blocksRoot
             );
+
+            Vector3 prefabBaseScale =
+    blockCellPrefab.transform.localScale;
+
+            blockCell.transform.localScale =
+                prefabBaseScale * cellSize * blockFillRatio;
+
+            blockCell.Setup(cellData.color);
+            AddCell(blockCell);
 
             blockCell.Setup(cellData.color);
             AddCell(blockCell);
@@ -264,6 +187,12 @@ public class MapManager : MonoBehaviour
                 levelData.queueLaneGridPositions[i].x,
                 levelData.queueLaneGridPositions[i].y
             );
+            QueueLane queueLane = queueLaneRoots[i].GetComponent<QueueLane>();
+
+            if (queueLane != null)
+            {
+                queueLane.ConfigureVisual(cellSize);
+            }
         }
     }
     public List<GridNode> GetNeighbors(GridNode node)
@@ -430,7 +359,7 @@ public class MapManager : MonoBehaviour
         if (nearestCell != null)
         {
             nearestCell.Reserve();
-            Debug.Log($"Reserved nearest available cell: {nearestCell.name} for color {color}");
+         //   Debug.Log($"Reserved nearest available cell: {nearestCell.name} for color {color}");
         }
        // Debug.Log($"Reserved nearest available cell: {nearestCell.name} for color {color}");
         return nearestCell;
@@ -470,7 +399,7 @@ public class MapManager : MonoBehaviour
         {
             availableCells[i].Reserve();
             reservedCells.Add(availableCells[i]);
-            Debug.Log("Reserve: " + availableCells[i].name);
+ //           Debug.Log("Reserve: " + availableCells[i].name);
         }
 
         return reservedCells;
@@ -486,7 +415,7 @@ public class MapManager : MonoBehaviour
         node.SetWalkable(true);
         node.SetBlockCell(null);
 
-        Debug.Log($"Cleared node ({node.X}, {node.Y}) from {cell.name}");
+     //   Debug.Log($"Cleared node ({node.X}, {node.Y}) from {cell.name}");
     }
 
     public bool HasRemainingBlock()

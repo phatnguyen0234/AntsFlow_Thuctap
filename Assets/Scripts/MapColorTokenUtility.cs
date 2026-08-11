@@ -34,8 +34,36 @@ public static class MapColorTokenUtility
                 color = AntColor.Purple;
                 return true;
 
+            case 'C':
+                color = AntColor.Cyan;
+                return true;
+
+            case 'D':
+                color = AntColor.DarkBlue;
+                return true;
+
+            case 'O':
+                color = AntColor.Orange;
+                return true;
+
+            case 'N':
+                color = AntColor.Brown;
+                return true;
+
+            case 'A':
+                color = AntColor.Gray;
+                return true;
+
+            case 'K':
+                color = AntColor.Black;
+                return true;
+
+            case 'E':
+                color = AntColor.Beige;
+                return true;
+
             default:
-                color = AntColor.Red;
+                color = default;
                 return false;
         }
     }
@@ -65,6 +93,27 @@ public static class MapColorTokenUtility
             case AntColor.Purple:
                 return 'U';
 
+            case AntColor.Cyan:
+                return 'C';
+
+            case AntColor.DarkBlue:
+                return 'D';
+
+            case AntColor.Orange:
+                return 'O';
+
+            case AntColor.Brown:
+                return 'N';
+
+            case AntColor.Gray:
+                return 'A';
+
+            case AntColor.Black:
+                return 'K';
+
+            case AntColor.Beige:
+                return 'E';
+
             default:
                 return '.';
         }
@@ -75,28 +124,49 @@ public static class MapColorTokenUtility
         switch (color)
         {
             case AntColor.Red:
-                return UnityEngine.Color.red;
-
-            case AntColor.Blue:
-                return UnityEngine.Color.blue;
-
-            case AntColor.Green:
-                return UnityEngine.Color.green;
-
-            case AntColor.Yellow:
-                return UnityEngine.Color.yellow;
-
-            case AntColor.Purple:
-                return new UnityEngine.Color(0.5f, 0f, 0.5f);
+                return new Color32(235, 55, 55, 255);
 
             case AntColor.White:
-                return UnityEngine.Color.white;
+                return new Color32(240, 240, 235, 255);
 
             case AntColor.Pink:
-                return new UnityEngine.Color(1f, 0.75f, 0.8f);
+                return new Color32(255, 120, 175, 255);
+
+            case AntColor.Blue:
+                return new Color32(45, 110, 230, 255);
+
+            case AntColor.Green:
+                return new Color32(35, 190, 75, 255);
+
+            case AntColor.Yellow:
+                return new Color32(245, 215, 35, 255);
+
+            case AntColor.Purple:
+                return new Color32(135, 60, 200, 255);
+
+            case AntColor.Cyan:
+                return new Color32(35, 190, 220, 255);
+
+            case AntColor.DarkBlue:
+                return new Color32(30, 65, 90, 255);
+
+            case AntColor.Orange:
+                return new Color32(245, 130, 25, 255);
+
+            case AntColor.Brown:
+                return new Color32(125, 70, 25, 255);
+
+            case AntColor.Gray:
+                return new Color32(135, 145, 150, 255);
+
+            case AntColor.Black:
+                return new Color32(25, 25, 25, 255);
+
+            case AntColor.Beige:
+                return new Color32(225, 185, 140, 255);
 
             default:
-                return new UnityEngine.Color(0.2f, 0.2f, 0.2f);
+                return new Color32(255, 0, 255, 255);
         }
     }
 }

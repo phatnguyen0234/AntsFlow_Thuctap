@@ -13,6 +13,8 @@ public class Ant : MonoBehaviour
     [SerializeField] private float avoidanceRadius;
     [SerializeField] private float avoidanceStrength;
 
+    public AntColor Color { get; private set; }
+
     private void Awake()
     {
         mapManager = FindObjectOfType<MapManager>();
@@ -25,67 +27,25 @@ public class Ant : MonoBehaviour
 
     public void UpdateVisual()
     {
-        if (spriteRenderer == null) return;
-        switch (color)
+        if (spriteRenderer == null)
         {
-            case AntColor.Red:
-                spriteRenderer.color = UnityEngine.Color.red;
-                break;
-            case AntColor.Blue:
-                spriteRenderer.color = UnityEngine.Color.blue;
-                break;
-            case AntColor.Green:
-                spriteRenderer.color = UnityEngine.Color.green;
-                break;
-            case AntColor.Yellow:
-                spriteRenderer.color = UnityEngine.Color.yellow;
-                break;
-            case AntColor.Purple:
-                spriteRenderer.color = new UnityEngine.Color(0.5f, 0f, 0.5f);
-                break;
-            case AntColor.White:
-                spriteRenderer.color = UnityEngine.Color.white;
-                break;
-            case AntColor.Pink:
-                spriteRenderer.color = new UnityEngine.Color(1f, 0.75f, 0.8f);
-                break;
+            return;
         }
+
+        spriteRenderer.color =
+            MapColorTokenUtility.GetDisplayColor(color);
     }
     public void PlayTask(Vector3 start, List<Vector3> pathToCell, List<Vector3> pathToHole, BlockCell targetCell, System.Action onComplete)
     {
         StopAllCoroutines();
         transform.position = start;
 
-        if (carriedBlockVisual != null)
-            carriedBlockVisual.SetActive(false);
+        if (carriedBlockVisual != null) carriedBlockVisual.SetActive(false);
 
         StartCoroutine(TaskRoutine(pathToCell, pathToHole, targetCell, onComplete));
     }
 
-    private Vector3 GetAvoidanceDirection()
-    {
-        Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, avoidanceRadius);
-        Vector3 avoidance = Vector3.zero;
-
-        foreach (Collider2D hit in hits)
-        {
-            if (hit == null) continue;
-
-            Ant otherAnt = hit.GetComponent<Ant>();
-            if (otherAnt == null) continue;
-            if (otherAnt == this) continue;
-
-            Vector3 away = transform.position - otherAnt.transform.position;
-            float distance = away.magnitude;
-
-            if (distance <= 0.001f) continue;
-
-            avoidance += away.normalized / distance;
-        }
-
-        return avoidance.normalized;
-    }
-
+    
     private IEnumerator TaskRoutine(List<Vector3> pathToCell, List<Vector3> pathToHole, BlockCell targetCell, System.Action onComplete)
     {
         if (targetCell == null)
@@ -133,31 +93,30 @@ public class Ant : MonoBehaviour
 
     private IEnumerator MoveToPosition(Vector3 start, Vector3 target)
     {
-        if (moveSpeed <= 0f)
+        if(moveSpeed <= 0f)
+        {
+            transform.position = target;
+            yield break;
+        }   
+        
+        float distance = Vector3.Distance(start, target);
+
+        if (distance < 0.001f)
         {
             transform.position = target;
             yield break;
         }
 
-        while (Vector3.Distance(transform.position, target) > 0.05f)
+        float duration = distance / moveSpeed;
+        float elapsed = 0f;
+
+        while(elapsed < duration)
         {
-            Vector3 moveDir = (target - transform.position).normalized;
-            Vector3 avoidDir = GetAvoidanceDirection();
-
-            Vector3 finalDir = moveDir + avoidDir * avoidanceStrength;
-
-            if (finalDir.sqrMagnitude <= 0.001f)
-            {
-                finalDir = moveDir;
-            }
-
-            finalDir.Normalize();
-
-            transform.position += finalDir * moveSpeed * Time.deltaTime;
-
+            elapsed += Time.deltaTime;
+            float t = elapsed / duration;
+            transform.position = Vector3.Lerp(start, target, t);
             yield return null;
-        }
-
+        } 
         transform.position = target;
     }
 }

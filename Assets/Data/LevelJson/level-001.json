@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 1,
+  "levelId": "level-001",
+  "order": 1,
+  "grid": {
+    "width": 48,
+    "height": 64,
+    "cellSize": 0.3333
+  },
+  "map": {
+    "origin": {
+      "x": 4,
+      "y": 21
+    },
+    "rowsTopToBottom": [
+      "........................................",
+      "........................................",
+      ".....RRRRRRRRRRRR......RRRRRRRRRRRR.....",
+      ".....RRRRRRRRRRRR......RRRRRRRRRRRR.....",
+      ".....RRRRRRRRRRRR......RRRRRRRRRRRR.....",
+      ".....RRRRRRRRRRRR......RRRRRRRRRRRR.....",
+      ".....RRRRRRRRRRRR......RRRRRRRRRRRR.....",
+      "RRRRRPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPRRRRR",
+      "RRRRRPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPRRRRR",
+      "RRRRRPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPRRRRR",
+      "RRRRRPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPRRRRR",
+      "RRRRRPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPRRRRR",
+      "RRRRRPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPRRRRR",
+      "RRRRRPPPPPPWWWWWWWWWWWWWWWWWWPPPPPPRRRRR",
+      "RRRRRPPPPPPWWWWWWWWWWWWWWWWWWPPPPPPRRRRR",
+      "RRRRRPPPPPPWWWWWWWWWWWWWWWWWWPPPPPPRRRRR",
+      "RRRRRPPPPPPWWWWWWWWWWWWWWWWWWPPPPPPRRRRR",
+      "RRRRRPPPPPPWWWWWWWWWWWWWWWWWWPPPPPPRRRRR",
+      "RRRRRPPPPPPWWWWWWWWWWWWWWWWWWPPPPPPRRRRR",
+      "RRRRRRRRRRRPPPPPPWWWWWWPPPPPPRRRRRR.....",
+      ".....RRRRRRPPPPPPWWWWWWPPPPPPRRRRRR.....",
+      ".....RRRRRRPPPPPPWWWWWWPPPPPPRRRRRR.....",
+      ".....RRRRRRPPPPPPWWWWWWPPPPPPRRRRRR.....",
+      ".....RRRRRRPPPPPPWWWWWWPPPPPPRRRRRR.....",
+      ".....RRRRRRPPPPPPWWWWWWPPPPPPRRRRRR.....",
+      "...........RRRRRRPPPPPPRRRRRR...........",
+      "...........RRRRRRPPPPPPRRRRRR...........",
+      "...........RRRRRRPPPPPPRRRRRR...........",
+      "...........RRRRRRPPPPPPRRRRRR...........",
+      "...........RRRRRRPPPPPPRRRRRR...........",
+      "...........RRRRRRPPPPPPRRRRRR...........",
+      "...........RRRRRRPPPPPPRRRRRR...........",
+      ".................RRRRRR.................",
+      ".................RRRRRR.................",
+      ".................RRRRRR.................",
+      ".................RRRRRR.................",
+      ".................RRRRRR.................",
+      ".................RRRRRR.................",
+      "........................................",
+      "........................................"
+    ]
+  },
+  "layout": {
+    "hole": {
+      "x": 23,
+      "y": 18
+    },
+    "waitingSlots": [
+      {
+        "x": 9,
+        "y": 15
+      },
+      {
+        "x": 16,
+        "y": 15
+      },
+      {
+        "x": 23,
+        "y": 15
+      },
+      {
+        "x": 30,
+        "y": 15
+      },
+      {
+        "x": 37,
+        "y": 15
+      }
+    ]
+  },
+  "queue": {
+    "visibleCardsPerLane": 3,
+    "onlyFrontCardClickable": true,
+    "lanes": [
+      {
+        "id": 0,
+        "position": {
+          "x": 13,
+          "y": 6
+        },
+        "cards": [
+          {
+            "color": "Red",
+            "antCount": 34
+          },
+          {
+            "color": "Pink",
+            "antCount": 34
+          },
+          {
+            "color": "White",
+            "antCount": 29
+          },
+          {
+            "color": "Red",
+            "antCount": 34
+          },
+          {
+            "color": "Pink",
+            "antCount": 33
+          },
+          {
+            "color": "Red",
+            "antCount": 34
+          },
+          {
+            "color": "Pink",
+            "antCount": 33
+          },
+          {
+            "color": "Red",
+            "antCount": 33
+          },
+          {
+            "color": "Pink",
+            "antCount": 33
+          },
+          {
+            "color": "Red",
+            "antCount": 33
+          }
+        ]
+      },
+      {
+        "id": 1,
+        "position": {
+          "x": 23,
+          "y": 6
+        },
+        "cards": [
+          {
+            "color": "White",
+            "antCount": 29
+          },
+          {
+            "color": "Red",
+            "antCount": 34
+          },
+          {
+            "color": "Pink",
+            "antCount": 34
+          },
+          {
+            "color": "White",
+            "antCount": 29
+          },
+          {
+            "color": "Red",
+            "antCount": 34
+          },
+          {
+            "color": "Pink",
+            "antCount": 33
+          },
+          {
+            "color": "Red",
+            "antCount": 34
+          },
+          {
+            "color": "Pink",
+            "antCount": 33
+          },
+          {
+            "color": "Red",
+            "antCount": 33
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "position": {
+          "x": 33,
+          "y": 6
+        },
+        "cards": [
+          {
+            "color": "Pink",
+            "antCount": 34
+          },
+          {
+            "color": "White",
+            "antCount": 29
+          },
+          {
+            "color": "Red",
+            "antCount": 34
+          },
+          {
+            "color": "Pink",
+            "antCount": 33
+          },
+          {
+            "color": "White",
+            "antCount": 28
+          },
+          {
+            "color": "Red",
+            "antCount": 34
+          },
+          {
+            "color": "Pink",
+            "antCount": 33
+          },
+          {
+            "color": "Red",
+            "antCount": 33
+          },
+          {
+            "color": "Pink",
+            "antCount": 33
+          },
+          {
+            "color": "Red",
+            "antCount": 33
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -26,9 +26,10 @@ public class LevelBuilder : MonoBehaviour
             return;
         }
 
+        mapManager.BuildMap(levelData);
         mapManager.ApplyLayout(levelData);
         queueManager.BuildQueue(levelData.queueCards);
-        mapManager.BuildMap(levelData);
+      
     }
 
     private void BuildCurrentLevel()

@@ -1,0 +1,1535 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7493bced356221b4e91f5ab05f940ccd, type: 3}
+  m_Name: level-json-test-001
+  m_EditorClassIdentifier: 
+  levelId: level-json-test-001
+  levelOrder: 999
+  gridWidth: 33
+  gridHeight: 45
+  cellSize: 0.4
+  holeGridPosition: {x: 16, y: 15}
+  mapOriginGridPosition: {x: 4, y: 18}
+  waitingSlotGridPositions:
+  - {x: 6, y: 11}
+  - {x: 11, y: 11}
+  - {x: 16, y: 11}
+  - {x: 21, y: 11}
+  - {x: 26, y: 11}
+  queueLaneGridPositions:
+  - {x: 9, y: 5}
+  - {x: 16, y: 5}
+  - {x: 23, y: 5}
+  queueCards:
+  - color: 0
+    antCount: 17
+    laneIndex: 0
+  - color: 13
+    antCount: 34
+    laneIndex: 0
+  - color: 7
+    antCount: 34
+    laneIndex: 0
+  - color: 8
+    antCount: 31
+    laneIndex: 0
+  - color: 4
+    antCount: 33
+    laneIndex: 0
+  - color: 13
+    antCount: 34
+    laneIndex: 0
+  - color: 5
+    antCount: 8
+    laneIndex: 1
+  - color: 6
+    antCount: 11
+    laneIndex: 1
+  - color: 10
+    antCount: 18
+    laneIndex: 1
+  - color: 13
+    antCount: 34
+    laneIndex: 1
+  - color: 8
+    antCount: 31
+    laneIndex: 1
+  - color: 4
+    antCount: 34
+    laneIndex: 1
+  - color: 9
+    antCount: 7
+    laneIndex: 2
+  - color: 12
+    antCount: 6
+    laneIndex: 2
+  - color: 7
+    antCount: 34
+    laneIndex: 2
+  - color: 13
+    antCount: 34
+    laneIndex: 2
+  - color: 8
+    antCount: 32
+    laneIndex: 2
+  - color: 13
+    antCount: 35
+    laneIndex: 2
+  mapCells:
+  - x: 12
+    y: 23
+    color: 5
+  - x: 11
+    y: 22
+    color: 5
+  - x: 12
+    y: 22
+    color: 6
+  - x: 13
+    y: 22
+    color: 5
+  - x: 10
+    y: 21
+    color: 5
+  - x: 11
+    y: 21
+    color: 5
+  - x: 12
+    y: 21
+    color: 5
+  - x: 13
+    y: 21
+    color: 5
+  - x: 14
+    y: 21
+    color: 5
+  - x: 1
+    y: 19
+    color: 7
+  - x: 2
+    y: 19
+    color: 7
+  - x: 3
+    y: 19
+    color: 8
+  - x: 4
+    y: 19
+    color: 8
+  - x: 5
+    y: 19
+    color: 8
+  - x: 6
+    y: 19
+    color: 8
+  - x: 7
+    y: 19
+    color: 8
+  - x: 8
+    y: 19
+    color: 8
+  - x: 9
+    y: 19
+    color: 8
+  - x: 10
+    y: 19
+    color: 8
+  - x: 11
+    y: 19
+    color: 8
+  - x: 12
+    y: 19
+    color: 8
+  - x: 13
+    y: 19
+    color: 8
+  - x: 14
+    y: 19
+    color: 8
+  - x: 15
+    y: 19
+    color: 8
+  - x: 16
+    y: 19
+    color: 8
+  - x: 17
+    y: 19
+    color: 8
+  - x: 18
+    y: 19
+    color: 8
+  - x: 19
+    y: 19
+    color: 8
+  - x: 20
+    y: 19
+    color: 8
+  - x: 21
+    y: 19
+    color: 8
+  - x: 22
+    y: 19
+    color: 7
+  - x: 23
+    y: 19
+    color: 7
+  - x: 1
+    y: 18
+    color: 7
+  - x: 2
+    y: 18
+    color: 7
+  - x: 3
+    y: 18
+    color: 8
+  - x: 4
+    y: 18
+    color: 0
+  - x: 5
+    y: 18
+    color: 0
+  - x: 6
+    y: 18
+    color: 0
+  - x: 7
+    y: 18
+    color: 0
+  - x: 8
+    y: 18
+    color: 0
+  - x: 9
+    y: 18
+    color: 0
+  - x: 10
+    y: 18
+    color: 0
+  - x: 11
+    y: 18
+    color: 0
+  - x: 12
+    y: 18
+    color: 0
+  - x: 13
+    y: 18
+    color: 0
+  - x: 14
+    y: 18
+    color: 0
+  - x: 15
+    y: 18
+    color: 0
+  - x: 16
+    y: 18
+    color: 0
+  - x: 17
+    y: 18
+    color: 0
+  - x: 18
+    y: 18
+    color: 0
+  - x: 19
+    y: 18
+    color: 0
+  - x: 20
+    y: 18
+    color: 0
+  - x: 21
+    y: 18
+    color: 8
+  - x: 22
+    y: 18
+    color: 7
+  - x: 23
+    y: 18
+    color: 7
+  - x: 1
+    y: 17
+    color: 7
+  - x: 2
+    y: 17
+    color: 7
+  - x: 3
+    y: 17
+    color: 8
+  - x: 4
+    y: 17
+    color: 13
+  - x: 5
+    y: 17
+    color: 13
+  - x: 6
+    y: 17
+    color: 13
+  - x: 7
+    y: 17
+    color: 13
+  - x: 8
+    y: 17
+    color: 13
+  - x: 9
+    y: 17
+    color: 13
+  - x: 10
+    y: 17
+    color: 13
+  - x: 11
+    y: 17
+    color: 13
+  - x: 12
+    y: 17
+    color: 13
+  - x: 13
+    y: 17
+    color: 13
+  - x: 14
+    y: 17
+    color: 13
+  - x: 15
+    y: 17
+    color: 13
+  - x: 16
+    y: 17
+    color: 13
+  - x: 17
+    y: 17
+    color: 13
+  - x: 18
+    y: 17
+    color: 13
+  - x: 19
+    y: 17
+    color: 13
+  - x: 20
+    y: 17
+    color: 13
+  - x: 21
+    y: 17
+    color: 8
+  - x: 22
+    y: 17
+    color: 7
+  - x: 23
+    y: 17
+    color: 7
+  - x: 1
+    y: 16
+    color: 7
+  - x: 2
+    y: 16
+    color: 7
+  - x: 3
+    y: 16
+    color: 8
+  - x: 4
+    y: 16
+    color: 13
+  - x: 5
+    y: 16
+    color: 13
+  - x: 6
+    y: 16
+    color: 13
+  - x: 7
+    y: 16
+    color: 12
+  - x: 8
+    y: 16
+    color: 13
+  - x: 9
+    y: 16
+    color: 13
+  - x: 10
+    y: 16
+    color: 13
+  - x: 11
+    y: 16
+    color: 13
+  - x: 12
+    y: 16
+    color: 13
+  - x: 13
+    y: 16
+    color: 13
+  - x: 14
+    y: 16
+    color: 13
+  - x: 15
+    y: 16
+    color: 13
+  - x: 16
+    y: 16
+    color: 13
+  - x: 17
+    y: 16
+    color: 12
+  - x: 18
+    y: 16
+    color: 13
+  - x: 19
+    y: 16
+    color: 13
+  - x: 20
+    y: 16
+    color: 13
+  - x: 21
+    y: 16
+    color: 8
+  - x: 22
+    y: 16
+    color: 7
+  - x: 23
+    y: 16
+    color: 7
+  - x: 1
+    y: 15
+    color: 7
+  - x: 2
+    y: 15
+    color: 7
+  - x: 3
+    y: 15
+    color: 8
+  - x: 4
+    y: 15
+    color: 13
+  - x: 5
+    y: 15
+    color: 13
+  - x: 6
+    y: 15
+    color: 13
+  - x: 7
+    y: 15
+    color: 13
+  - x: 8
+    y: 15
+    color: 13
+  - x: 9
+    y: 15
+    color: 13
+  - x: 10
+    y: 15
+    color: 13
+  - x: 11
+    y: 15
+    color: 13
+  - x: 12
+    y: 15
+    color: 13
+  - x: 13
+    y: 15
+    color: 13
+  - x: 14
+    y: 15
+    color: 13
+  - x: 15
+    y: 15
+    color: 13
+  - x: 16
+    y: 15
+    color: 13
+  - x: 17
+    y: 15
+    color: 13
+  - x: 18
+    y: 15
+    color: 13
+  - x: 19
+    y: 15
+    color: 13
+  - x: 20
+    y: 15
+    color: 13
+  - x: 21
+    y: 15
+    color: 8
+  - x: 22
+    y: 15
+    color: 7
+  - x: 23
+    y: 15
+    color: 7
+  - x: 1
+    y: 14
+    color: 7
+  - x: 2
+    y: 14
+    color: 7
+  - x: 3
+    y: 14
+    color: 8
+  - x: 4
+    y: 14
+    color: 13
+  - x: 5
+    y: 14
+    color: 13
+  - x: 6
+    y: 14
+    color: 13
+  - x: 7
+    y: 14
+    color: 13
+  - x: 8
+    y: 14
+    color: 8
+  - x: 9
+    y: 14
+    color: 8
+  - x: 10
+    y: 14
+    color: 8
+  - x: 11
+    y: 14
+    color: 8
+  - x: 12
+    y: 14
+    color: 8
+  - x: 13
+    y: 14
+    color: 8
+  - x: 14
+    y: 14
+    color: 8
+  - x: 15
+    y: 14
+    color: 8
+  - x: 16
+    y: 14
+    color: 8
+  - x: 17
+    y: 14
+    color: 13
+  - x: 18
+    y: 14
+    color: 13
+  - x: 19
+    y: 14
+    color: 13
+  - x: 20
+    y: 14
+    color: 13
+  - x: 21
+    y: 14
+    color: 8
+  - x: 22
+    y: 14
+    color: 7
+  - x: 23
+    y: 14
+    color: 7
+  - x: 1
+    y: 13
+    color: 7
+  - x: 2
+    y: 13
+    color: 7
+  - x: 3
+    y: 13
+    color: 8
+  - x: 4
+    y: 13
+    color: 13
+  - x: 5
+    y: 13
+    color: 13
+  - x: 6
+    y: 13
+    color: 13
+  - x: 7
+    y: 13
+    color: 13
+  - x: 8
+    y: 13
+    color: 8
+  - x: 9
+    y: 13
+    color: 10
+  - x: 10
+    y: 13
+    color: 10
+  - x: 11
+    y: 13
+    color: 10
+  - x: 12
+    y: 13
+    color: 10
+  - x: 13
+    y: 13
+    color: 10
+  - x: 14
+    y: 13
+    color: 10
+  - x: 15
+    y: 13
+    color: 10
+  - x: 16
+    y: 13
+    color: 8
+  - x: 17
+    y: 13
+    color: 13
+  - x: 18
+    y: 13
+    color: 13
+  - x: 19
+    y: 13
+    color: 13
+  - x: 20
+    y: 13
+    color: 13
+  - x: 21
+    y: 13
+    color: 8
+  - x: 22
+    y: 13
+    color: 7
+  - x: 23
+    y: 13
+    color: 7
+  - x: 1
+    y: 12
+    color: 7
+  - x: 2
+    y: 12
+    color: 7
+  - x: 3
+    y: 12
+    color: 8
+  - x: 4
+    y: 12
+    color: 13
+  - x: 5
+    y: 12
+    color: 13
+  - x: 6
+    y: 12
+    color: 13
+  - x: 7
+    y: 12
+    color: 13
+  - x: 8
+    y: 12
+    color: 8
+  - x: 9
+    y: 12
+    color: 10
+  - x: 10
+    y: 12
+    color: 6
+  - x: 11
+    y: 12
+    color: 6
+  - x: 12
+    y: 12
+    color: 6
+  - x: 13
+    y: 12
+    color: 6
+  - x: 14
+    y: 12
+    color: 6
+  - x: 15
+    y: 12
+    color: 10
+  - x: 16
+    y: 12
+    color: 8
+  - x: 17
+    y: 12
+    color: 13
+  - x: 18
+    y: 12
+    color: 13
+  - x: 19
+    y: 12
+    color: 13
+  - x: 20
+    y: 12
+    color: 13
+  - x: 21
+    y: 12
+    color: 8
+  - x: 22
+    y: 12
+    color: 7
+  - x: 23
+    y: 12
+    color: 7
+  - x: 1
+    y: 11
+    color: 7
+  - x: 2
+    y: 11
+    color: 7
+  - x: 3
+    y: 11
+    color: 8
+  - x: 4
+    y: 11
+    color: 13
+  - x: 5
+    y: 11
+    color: 13
+  - x: 6
+    y: 11
+    color: 13
+  - x: 7
+    y: 11
+    color: 13
+  - x: 8
+    y: 11
+    color: 8
+  - x: 9
+    y: 11
+    color: 10
+  - x: 10
+    y: 11
+    color: 6
+  - x: 11
+    y: 11
+    color: 6
+  - x: 12
+    y: 11
+    color: 6
+  - x: 13
+    y: 11
+    color: 6
+  - x: 14
+    y: 11
+    color: 6
+  - x: 15
+    y: 11
+    color: 10
+  - x: 16
+    y: 11
+    color: 8
+  - x: 17
+    y: 11
+    color: 13
+  - x: 18
+    y: 11
+    color: 13
+  - x: 19
+    y: 11
+    color: 13
+  - x: 20
+    y: 11
+    color: 13
+  - x: 21
+    y: 11
+    color: 8
+  - x: 22
+    y: 11
+    color: 7
+  - x: 23
+    y: 11
+    color: 7
+  - x: 1
+    y: 10
+    color: 7
+  - x: 2
+    y: 10
+    color: 7
+  - x: 3
+    y: 10
+    color: 8
+  - x: 4
+    y: 10
+    color: 13
+  - x: 5
+    y: 10
+    color: 13
+  - x: 6
+    y: 10
+    color: 13
+  - x: 7
+    y: 10
+    color: 13
+  - x: 8
+    y: 10
+    color: 8
+  - x: 9
+    y: 10
+    color: 10
+  - x: 10
+    y: 10
+    color: 10
+  - x: 11
+    y: 10
+    color: 10
+  - x: 12
+    y: 10
+    color: 10
+  - x: 13
+    y: 10
+    color: 10
+  - x: 14
+    y: 10
+    color: 10
+  - x: 15
+    y: 10
+    color: 10
+  - x: 16
+    y: 10
+    color: 8
+  - x: 17
+    y: 10
+    color: 13
+  - x: 18
+    y: 10
+    color: 13
+  - x: 19
+    y: 10
+    color: 13
+  - x: 20
+    y: 10
+    color: 13
+  - x: 21
+    y: 10
+    color: 8
+  - x: 22
+    y: 10
+    color: 7
+  - x: 23
+    y: 10
+    color: 7
+  - x: 1
+    y: 9
+    color: 7
+  - x: 2
+    y: 9
+    color: 7
+  - x: 3
+    y: 9
+    color: 8
+  - x: 4
+    y: 9
+    color: 13
+  - x: 5
+    y: 9
+    color: 13
+  - x: 6
+    y: 9
+    color: 13
+  - x: 7
+    y: 9
+    color: 13
+  - x: 8
+    y: 9
+    color: 8
+  - x: 9
+    y: 9
+    color: 8
+  - x: 10
+    y: 9
+    color: 8
+  - x: 11
+    y: 9
+    color: 8
+  - x: 12
+    y: 9
+    color: 8
+  - x: 13
+    y: 9
+    color: 8
+  - x: 14
+    y: 9
+    color: 8
+  - x: 15
+    y: 9
+    color: 8
+  - x: 16
+    y: 9
+    color: 8
+  - x: 17
+    y: 9
+    color: 13
+  - x: 18
+    y: 9
+    color: 13
+  - x: 19
+    y: 9
+    color: 13
+  - x: 20
+    y: 9
+    color: 13
+  - x: 21
+    y: 9
+    color: 8
+  - x: 22
+    y: 9
+    color: 7
+  - x: 23
+    y: 9
+    color: 7
+  - x: 1
+    y: 8
+    color: 7
+  - x: 2
+    y: 8
+    color: 7
+  - x: 3
+    y: 8
+    color: 8
+  - x: 4
+    y: 8
+    color: 13
+  - x: 5
+    y: 8
+    color: 13
+  - x: 6
+    y: 8
+    color: 13
+  - x: 7
+    y: 8
+    color: 12
+  - x: 8
+    y: 8
+    color: 13
+  - x: 9
+    y: 8
+    color: 13
+  - x: 10
+    y: 8
+    color: 13
+  - x: 11
+    y: 8
+    color: 13
+  - x: 12
+    y: 8
+    color: 13
+  - x: 13
+    y: 8
+    color: 13
+  - x: 14
+    y: 8
+    color: 13
+  - x: 15
+    y: 8
+    color: 13
+  - x: 16
+    y: 8
+    color: 13
+  - x: 17
+    y: 8
+    color: 12
+  - x: 18
+    y: 8
+    color: 13
+  - x: 19
+    y: 8
+    color: 13
+  - x: 20
+    y: 8
+    color: 13
+  - x: 21
+    y: 8
+    color: 8
+  - x: 22
+    y: 8
+    color: 7
+  - x: 23
+    y: 8
+    color: 7
+  - x: 1
+    y: 7
+    color: 7
+  - x: 2
+    y: 7
+    color: 7
+  - x: 3
+    y: 7
+    color: 8
+  - x: 4
+    y: 7
+    color: 13
+  - x: 5
+    y: 7
+    color: 13
+  - x: 6
+    y: 7
+    color: 13
+  - x: 7
+    y: 7
+    color: 13
+  - x: 8
+    y: 7
+    color: 13
+  - x: 9
+    y: 7
+    color: 13
+  - x: 10
+    y: 7
+    color: 13
+  - x: 11
+    y: 7
+    color: 13
+  - x: 12
+    y: 7
+    color: 13
+  - x: 13
+    y: 7
+    color: 13
+  - x: 14
+    y: 7
+    color: 13
+  - x: 15
+    y: 7
+    color: 13
+  - x: 16
+    y: 7
+    color: 13
+  - x: 17
+    y: 7
+    color: 13
+  - x: 18
+    y: 7
+    color: 13
+  - x: 19
+    y: 7
+    color: 13
+  - x: 20
+    y: 7
+    color: 13
+  - x: 21
+    y: 7
+    color: 8
+  - x: 22
+    y: 7
+    color: 7
+  - x: 23
+    y: 7
+    color: 7
+  - x: 1
+    y: 6
+    color: 7
+  - x: 2
+    y: 6
+    color: 7
+  - x: 3
+    y: 6
+    color: 8
+  - x: 4
+    y: 6
+    color: 13
+  - x: 5
+    y: 6
+    color: 13
+  - x: 6
+    y: 6
+    color: 13
+  - x: 7
+    y: 6
+    color: 13
+  - x: 8
+    y: 6
+    color: 13
+  - x: 9
+    y: 6
+    color: 13
+  - x: 10
+    y: 6
+    color: 13
+  - x: 11
+    y: 6
+    color: 9
+  - x: 12
+    y: 6
+    color: 9
+  - x: 13
+    y: 6
+    color: 9
+  - x: 14
+    y: 6
+    color: 13
+  - x: 15
+    y: 6
+    color: 13
+  - x: 16
+    y: 6
+    color: 13
+  - x: 17
+    y: 6
+    color: 13
+  - x: 18
+    y: 6
+    color: 13
+  - x: 19
+    y: 6
+    color: 13
+  - x: 20
+    y: 6
+    color: 13
+  - x: 21
+    y: 6
+    color: 8
+  - x: 22
+    y: 6
+    color: 7
+  - x: 23
+    y: 6
+    color: 7
+  - x: 1
+    y: 5
+    color: 7
+  - x: 2
+    y: 5
+    color: 7
+  - x: 3
+    y: 5
+    color: 8
+  - x: 4
+    y: 5
+    color: 13
+  - x: 5
+    y: 5
+    color: 13
+  - x: 6
+    y: 5
+    color: 13
+  - x: 7
+    y: 5
+    color: 13
+  - x: 8
+    y: 5
+    color: 13
+  - x: 9
+    y: 5
+    color: 13
+  - x: 10
+    y: 5
+    color: 13
+  - x: 11
+    y: 5
+    color: 9
+  - x: 12
+    y: 5
+    color: 12
+  - x: 13
+    y: 5
+    color: 9
+  - x: 14
+    y: 5
+    color: 13
+  - x: 15
+    y: 5
+    color: 13
+  - x: 16
+    y: 5
+    color: 13
+  - x: 17
+    y: 5
+    color: 13
+  - x: 18
+    y: 5
+    color: 13
+  - x: 19
+    y: 5
+    color: 13
+  - x: 20
+    y: 5
+    color: 13
+  - x: 21
+    y: 5
+    color: 8
+  - x: 22
+    y: 5
+    color: 7
+  - x: 23
+    y: 5
+    color: 7
+  - x: 1
+    y: 4
+    color: 7
+  - x: 2
+    y: 4
+    color: 7
+  - x: 3
+    y: 4
+    color: 8
+  - x: 4
+    y: 4
+    color: 13
+  - x: 5
+    y: 4
+    color: 13
+  - x: 6
+    y: 4
+    color: 13
+  - x: 7
+    y: 4
+    color: 13
+  - x: 8
+    y: 4
+    color: 13
+  - x: 9
+    y: 4
+    color: 13
+  - x: 10
+    y: 4
+    color: 13
+  - x: 11
+    y: 4
+    color: 9
+  - x: 12
+    y: 4
+    color: 12
+  - x: 13
+    y: 4
+    color: 9
+  - x: 14
+    y: 4
+    color: 13
+  - x: 15
+    y: 4
+    color: 13
+  - x: 16
+    y: 4
+    color: 13
+  - x: 17
+    y: 4
+    color: 13
+  - x: 18
+    y: 4
+    color: 13
+  - x: 19
+    y: 4
+    color: 13
+  - x: 20
+    y: 4
+    color: 13
+  - x: 21
+    y: 4
+    color: 8
+  - x: 22
+    y: 4
+    color: 7
+  - x: 23
+    y: 4
+    color: 7
+  - x: 1
+    y: 3
+    color: 7
+  - x: 2
+    y: 3
+    color: 7
+  - x: 3
+    y: 3
+    color: 8
+  - x: 4
+    y: 3
+    color: 8
+  - x: 5
+    y: 3
+    color: 8
+  - x: 6
+    y: 3
+    color: 8
+  - x: 7
+    y: 3
+    color: 8
+  - x: 8
+    y: 3
+    color: 8
+  - x: 9
+    y: 3
+    color: 8
+  - x: 10
+    y: 3
+    color: 8
+  - x: 11
+    y: 3
+    color: 8
+  - x: 12
+    y: 3
+    color: 8
+  - x: 13
+    y: 3
+    color: 8
+  - x: 14
+    y: 3
+    color: 8
+  - x: 15
+    y: 3
+    color: 8
+  - x: 16
+    y: 3
+    color: 8
+  - x: 17
+    y: 3
+    color: 8
+  - x: 18
+    y: 3
+    color: 8
+  - x: 19
+    y: 3
+    color: 8
+  - x: 20
+    y: 3
+    color: 8
+  - x: 21
+    y: 3
+    color: 8
+  - x: 22
+    y: 3
+    color: 7
+  - x: 23
+    y: 3
+    color: 7
+  - x: 1
+    y: 2
+    color: 4
+  - x: 2
+    y: 2
+    color: 4
+  - x: 3
+    y: 2
+    color: 4
+  - x: 4
+    y: 2
+    color: 4
+  - x: 5
+    y: 2
+    color: 4
+  - x: 6
+    y: 2
+    color: 4
+  - x: 7
+    y: 2
+    color: 4
+  - x: 8
+    y: 2
+    color: 4
+  - x: 9
+    y: 2
+    color: 4
+  - x: 10
+    y: 2
+    color: 4
+  - x: 11
+    y: 2
+    color: 4
+  - x: 12
+    y: 2
+    color: 4
+  - x: 13
+    y: 2
+    color: 4
+  - x: 14
+    y: 2
+    color: 4
+  - x: 15
+    y: 2
+    color: 4
+  - x: 16
+    y: 2
+    color: 4
+  - x: 17
+    y: 2
+    color: 4
+  - x: 18
+    y: 2
+    color: 4
+  - x: 19
+    y: 2
+    color: 4
+  - x: 20
+    y: 2
+    color: 4
+  - x: 21
+    y: 2
+    color: 4
+  - x: 22
+    y: 2
+    color: 4
+  - x: 23
+    y: 2
+    color: 4
+  - x: 1
+    y: 1
+    color: 4
+  - x: 2
+    y: 1
+    color: 4
+  - x: 3
+    y: 1
+    color: 4
+  - x: 4
+    y: 1
+    color: 4
+  - x: 5
+    y: 1
+    color: 4
+  - x: 6
+    y: 1
+    color: 4
+  - x: 7
+    y: 1
+    color: 4
+  - x: 8
+    y: 1
+    color: 4
+  - x: 9
+    y: 1
+    color: 4
+  - x: 10
+    y: 1
+    color: 4
+  - x: 11
+    y: 1
+    color: 4
+  - x: 12
+    y: 1
+    color: 4
+  - x: 13
+    y: 1
+    color: 4
+  - x: 14
+    y: 1
+    color: 4
+  - x: 15
+    y: 1
+    color: 4
+  - x: 16
+    y: 1
+    color: 4
+  - x: 17
+    y: 1
+    color: 4
+  - x: 18
+    y: 1
+    color: 4
+  - x: 19
+    y: 1
+    color: 4
+  - x: 20
+    y: 1
+    color: 4
+  - x: 21
+    y: 1
+    color: 4
+  - x: 22
+    y: 1
+    color: 4
+  - x: 23
+    y: 1
+    color: 4
+  - x: 2
+    y: 0
+    color: 4
+  - x: 3
+    y: 0
+    color: 4
+  - x: 4
+    y: 0
+    color: 4
+  - x: 5
+    y: 0
+    color: 4
+  - x: 6
+    y: 0
+    color: 4
+  - x: 7
+    y: 0
+    color: 4
+  - x: 8
+    y: 0
+    color: 4
+  - x: 9
+    y: 0
+    color: 4
+  - x: 10
+    y: 0
+    color: 4
+  - x: 11
+    y: 0
+    color: 4
+  - x: 12
+    y: 0
+    color: 4
+  - x: 13
+    y: 0
+    color: 4
+  - x: 14
+    y: 0
+    color: 4
+  - x: 15
+    y: 0
+    color: 4
+  - x: 16
+    y: 0
+    color: 4
+  - x: 17
+    y: 0
+    color: 4
+  - x: 18
+    y: 0
+    color: 4
+  - x: 19
+    y: 0
+    color: 4
+  - x: 20
+    y: 0
+    color: 4
+  - x: 21
+    y: 0
+    color: 4
+  - x: 22
+    y: 0
+    color: 4
+  mapPattern: '............Y............
+
+    ...........YUY...........
+
+    ..........YYYYY..........
+
+    .........................
+
+    .CCDDDDDDDDDDDDDDDDDDDCC.
+
+    .CCDRRRRRRRRRRRRRRRRRDCC.
+
+    .CCDEEEEEEEEEEEEEEEEEDCC.
+
+    .CCDEEEKEEEEEEEEEKEEEDCC.
+
+    .CCDEEEEEEEEEEEEEEEEEDCC.
+
+    .CCDEEEEDDDDDDDDDEEEEDCC.
+
+    .CCDEEEEDNNNNNNNDEEEEDCC.
+
+    .CCDEEEEDNUUUUUNDEEEEDCC.
+
+    .CCDEEEEDNUUUUUNDEEEEDCC.
+
+    .CCDEEEEDNNNNNNNDEEEEDCC.
+
+    .CCDEEEEDDDDDDDDDEEEEDCC.
+
+    .CCDEEEKEEEEEEEEEKEEEDCC.
+
+    .CCDEEEEEEEEEEEEEEEEEDCC.
+
+    .CCDEEEEEEEOOOEEEEEEEDCC.
+
+    .CCDEEEEEEEOKOEEEEEEEDCC.
+
+    .CCDEEEEEEEOKOEEEEEEEDCC.
+
+    .CCDDDDDDDDDDDDDDDDDDDCC.
+
+    .GGGGGGGGGGGGGGGGGGGGGGG.
+
+    .GGGGGGGGGGGGGGGGGGGGGGG.
+
+    ..GGGGGGGGGGGGGGGGGGGGG..'

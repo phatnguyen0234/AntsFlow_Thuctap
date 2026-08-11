@@ -1,81 +1,256 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class QueueLane : MonoBehaviour
 {
-    [SerializeField] private Transform[] slotPoints;
-    private List<Card> cards = new List<Card>();
-    
+    private const int MaximumVisibleCards = 3;
 
-    public void InitializeLane()
+    [SerializeField]
+    private Transform[] slotPoints;
+
+    private readonly List<QueueCardData> logicalCards =
+        new List<QueueCardData>();
+
+    private readonly List<Card> visibleCards =
+        new List<Card>();
+
+    private Card cardPrefab;
+    [SerializeField]
+    private float cardScaleInCells;
+
+    [SerializeField]
+    private float cardSpacingInCells;
+
+    private float cellSize = 1f;
+
+
+
+    public void ConfigureVisual(float newCellSize)
     {
-        if (slotPoints == null || slotPoints.Length == 0) {
-            Debug.Log("Khong co slotPoints");
-            return;
-        }
-        foreach(var item in slotPoints)
+        cellSize = Mathf.Max(0.01f, newCellSize);
+    }
+
+    public bool BuildQueue(
+        IReadOnlyList<QueueCardData> cardDataList,
+        Card newCardPrefab)
+    {
+        ClearLane();
+
+        if (!ValidateSlots())
         {
-            if (item == null)
+            return false;
+        }
+
+        if (newCardPrefab == null)
+        {
+            Debug.LogError(
+                $"{name}: Card prefab is missing."
+            );
+
+            return false;
+        }
+
+        cardPrefab = newCardPrefab;
+
+        if (cardDataList != null)
+        {
+            for (int i = 0; i < cardDataList.Count; i++)
             {
-              //  Debug.Log
-                Debug.Log("QueueLane: One or more slot points are not properly initialized.");
-                return;
+                QueueCardData cardData = cardDataList[i];
+
+                if (cardData == null)
+                {
+                    continue;
+                }
+
+                logicalCards.Add(cardData);
             }
         }
-        ClearLane();
+
+        RefreshVisibleCards();
+        return true;
     }
 
-    public void ClearLane()
+    private bool ValidateSlots()
     {
-        foreach(var car in cards)
+        if (slotPoints == null ||
+            slotPoints.Length < MaximumVisibleCards)
         {
-            if (car) Destroy(car.gameObject);
+            Debug.LogError(
+                $"{name}: QueueLane requires at least " +
+                $"{MaximumVisibleCards} slot points."
+            );
+
+            return false;
         }
-        cards.Clear();
+
+        for (int i = 0; i < MaximumVisibleCards; i++)
+        {
+            if (slotPoints[i] == null)
+            {
+                Debug.LogError(
+                    $"{name}: Slot point {i} is null."
+                );
+
+                return false;
+            }
+        }
+
+        return true;
     }
 
-    public void AddCard(Card card)
+    public void RefreshVisibleCards()
     {
-        if(card != null) cards.Add(card);
-        if(cards.Count == 3) RefreshLayout();
-    }
+        if (cardPrefab == null || !ValidateSlots())
+        {
+            return;
+        }
 
-    public bool ContainsCard(Card card)
-    {
-        return cards.Contains(card);
-    }
+        int desiredVisibleCount = Mathf.Min(
+            MaximumVisibleCards,
+            logicalCards.Count
+        );
 
-    public Card GetFrontCard()
-    {
-        if (cards.Count == 0) return null;
-        return cards[0];
-    }
-
-    public void RemoveFrontCard()
-    {
-        if (cards.Count == 0) return;
-        else cards.RemoveAt(0);
+        CreateMissingVisibleCards(desiredVisibleCount);
         RefreshLayout();
+    }
+
+
+    private void CreateMissingVisibleCards(
+        int desiredVisibleCount)
+    {
+        while (visibleCards.Count < desiredVisibleCount)
+        {
+            int dataIndex = visibleCards.Count;
+
+            QueueCardData cardData =
+                logicalCards[dataIndex];
+
+            Transform targetSlot =
+                slotPoints[dataIndex];
+
+            Card newCard = Instantiate(
+                cardPrefab,
+                targetSlot.position,
+                targetSlot.rotation,
+                transform
+            );
+
+            newCard.transform.localScale =
+    cardPrefab.transform.localScale * cellSize * cardScaleInCells;
+
+            newCard.Setup(
+                cardData.color,
+                cardData.antCount
+            );
+
+            newCard.SetInteractable(false);
+            visibleCards.Add(newCard);
+        }
+    }
+
+    public bool TakeFrontCard(Card card)
+    {
+        if (!IsFrontCard(card))
+        {
+            return false;
+        }
+
+        logicalCards.RemoveAt(0);
+        visibleCards.RemoveAt(0);
+
+        // QueueLane không còn sở hữu card này.
+        // GameController sẽ chuyển nó sang WaitingSlot.
+        card.transform.SetParent(null, true);
+
+        RefreshVisibleCards();
+        return true;
     }
 
     public bool IsFrontCard(Card card)
     {
-        if (cards.Count > 0 && card == cards[0]) return true;
-        return false;
+        return card != null &&
+               visibleCards.Count > 0 &&
+               visibleCards[0] == card;
     }
 
-    public List<Card> GetCards()
+    public bool ContainsCard(Card card)
     {
-        return cards;
-    }    
+        return card != null &&
+               visibleCards.Contains(card);
+    }
+
+    public Card GetFrontCard()
+    {
+        if (visibleCards.Count == 0)
+        {
+            return null;
+        }
+
+        return visibleCards[0];
+    }
+
+    public IReadOnlyList<Card> GetVisibleCards()
+    {
+        return visibleCards;
+    }
+
+    public int GetRemainingCardCount()
+    {
+        return logicalCards.Count;
+    }
+
+    public int GetHiddenCardCount()
+    {
+        return Mathf.Max(
+            0,
+            logicalCards.Count - visibleCards.Count
+        );
+    }
+
     public void RefreshLayout()
     {
-        for(int i = 0; i < cards.Count; i++)
+        int displayCount = Mathf.Min(
+            visibleCards.Count,
+            MaximumVisibleCards
+        );
+
+        for (int i = 0; i < displayCount; i++)
         {
-            if (i >= slotPoints.Length) break;
-            cards[i].transform.position = slotPoints[i].position;
-            cards[i].transform.rotation = slotPoints[i].rotation;
+            Card card = visibleCards[i];
+
+            if (card == null)
+            {
+                continue;
+            }
+
+            card.transform.SetParent(transform, false);
+
+            card.transform.localPosition =
+                new Vector3(
+                    0f,
+                    -i * cellSize * cardSpacingInCells,
+                    0f
+                );
+
+            card.transform.localRotation = Quaternion.identity;
         }
+    }
+
+    public void ClearLane()
+    {
+        for (int i = 0; i < visibleCards.Count; i++)
+        {
+            Card card = visibleCards[i];
+
+            if (card != null)
+            {
+                Destroy(card.gameObject);
+            }
+        }
+
+        visibleCards.Clear();
+        logicalCards.Clear();
+        cardPrefab = null;
     }
 }

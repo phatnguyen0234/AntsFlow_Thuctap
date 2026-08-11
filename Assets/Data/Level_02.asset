@@ -16,7 +16,7 @@ MonoBehaviour:
   gridHeight: 25
   cellSize: 1
   holeGridPosition: {x: 9, y: 5}
-  mapOriginGridPosition: {x: 0, y: 3}
+  mapOriginGridPosition: {x: 3, y: 3}
   waitingSlotGridPositions:
   - {x: 2, y: 3}
   - {x: 5, y: 3}
@@ -24,9 +24,9 @@ MonoBehaviour:
   - {x: 11, y: 3}
   - {x: 14, y: 3}
   queueLaneGridPositions:
-  - {x: 5, y: 4}
-  - {x: 6, y: 4}
   - {x: 7, y: 4}
+  - {x: 8, y: 4}
+  - {x: 9, y: 4}
   queueCards:
   - color: 2
     antCount: 28

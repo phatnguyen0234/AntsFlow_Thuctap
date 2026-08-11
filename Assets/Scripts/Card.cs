@@ -4,13 +4,21 @@ using TMPro;
 using UnityEngine;
 public enum AntColor
 {
-    Red,
-    White,
-    Pink,
-    Blue,
-    Green,
-    Yellow,
-    Purple
+    Red = 0,
+    White = 1,
+    Pink = 2,
+    Blue = 3,
+    Green = 4,
+    Yellow = 5,
+    Purple = 6,
+
+    Cyan = 7,
+    DarkBlue = 8,
+    Orange = 9,
+    Brown = 10,
+    Gray = 11,
+    Black = 12,
+    Beige = 13
 }
 public class Card : MonoBehaviour
 {
@@ -54,33 +62,15 @@ public class Card : MonoBehaviour
 
     public void UpdateVisual()
     {
-        if (countText != null) countText.text = antCount.ToString();
-        if(cardRenderer != null)
+        if (countText != null)
         {
-            switch (color)
-            {
-                case AntColor.Red:
-                    cardRenderer.color = UnityEngine.Color.red;
-                    break;
-                case AntColor.Blue:
-                    cardRenderer.color = UnityEngine.Color.blue;
-                    break;
-                case AntColor.Green:
-                    cardRenderer.color = UnityEngine.Color.green;
-                    break;
-                case AntColor.Yellow:
-                    cardRenderer.color = UnityEngine.Color.yellow;
-                    break;
-                case AntColor.Purple:
-                    cardRenderer.color = new UnityEngine.Color(0.5f, 0f, 0.5f);
-                    break;
-                case AntColor.White:
-                    cardRenderer.color = UnityEngine.Color.white;
-                    break;
-                case AntColor.Pink:
-                    cardRenderer.color = new UnityEngine.Color(1f, 0.75f, 0.8f);
-                    break;
-            }
+            countText.text = antCount.ToString();
+        }
+
+        if (cardRenderer != null)
+        {
+            cardRenderer.color =
+                MapColorTokenUtility.GetDisplayColor(color);
         }
     }
 }

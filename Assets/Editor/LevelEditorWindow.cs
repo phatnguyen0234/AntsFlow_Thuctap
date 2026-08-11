@@ -20,6 +20,26 @@ public class LevelEditorWindow : EditorWindow
     private int mapWidthInput;
     private int mapHeightInput;
     private Vector2 mapPreviewScroll;
+    private float previewCellSize = 22f;
+    [SerializeField]
+    private Texture2D sourceMapImage;
+
+    [SerializeField]
+    private MapImportPalette importPalette;
+
+    [SerializeField]
+    private ColorMatchMode matchMode =
+        ColorMatchMode.Exact;
+
+    [SerializeField, Range(0f, 1f)]
+    private float colorTolerance = 0.05f;
+
+    [SerializeField, Range(0, 255)]
+    private int alphaCutoff = 10;
+
+    private ImageToMapConversionResult
+        lastConversionResult;
+
     private enum EditMode
     {
         PaintMap,
@@ -37,7 +57,15 @@ public class LevelEditorWindow : EditorWindow
         Blue,
         Yellow,
         Green,
-        Purple
+        Purple,
+
+        Cyan,
+        DarkBlue,
+        Orange,
+        Brown,
+        Gray,
+        Black,
+        Beige
     }
 
     private EditMode currentMode = EditMode.PaintMap;
@@ -56,6 +84,14 @@ public class LevelEditorWindow : EditorWindow
     {
         LoadLevelDatabase();
         RefreshLevelList();
+
+        if (importPalette == null)
+        {
+            importPalette =
+                AssetDatabase.LoadAssetAtPath<MapImportPalette>(
+                    "Assets/Data/DefaultMapImportPalette.asset"
+                );
+        }
 
         if (currentLevel == null && levels.Count > 0)
         {
@@ -254,6 +290,264 @@ public class LevelEditorWindow : EditorWindow
         Repaint();
     }
 
+    private void DrawImageImportPanel()
+    {
+        EditorGUILayout.Space();
+
+        EditorGUILayout.BeginVertical("box");
+
+        EditorGUILayout.LabelField(
+            "40x40 Image Import",
+            EditorStyles.boldLabel
+        );
+
+        sourceMapImage =
+            (Texture2D)EditorGUILayout.ObjectField(
+                "Source PNG",
+                sourceMapImage,
+                typeof(Texture2D),
+                false
+            );
+
+        importPalette =
+            (MapImportPalette)EditorGUILayout.ObjectField(
+                "Import Palette",
+                importPalette,
+                typeof(MapImportPalette),
+                false
+            );
+
+        matchMode =
+            (ColorMatchMode)EditorGUILayout.EnumPopup(
+                "Match Mode",
+                matchMode
+            );
+
+        if (matchMode == ColorMatchMode.Nearest)
+        {
+            colorTolerance = EditorGUILayout.Slider(
+                "Color Tolerance",
+                colorTolerance,
+                0f,
+                0.3f
+            );
+        }
+
+        alphaCutoff = EditorGUILayout.IntSlider(
+            "Alpha Cutoff",
+            alphaCutoff,
+            0,
+            255
+        );
+
+        DrawSourceImageInformation();
+
+        bool canImport =
+            sourceMapImage != null &&
+            importPalette != null;
+
+        EditorGUI.BeginDisabledGroup(!canImport);
+
+        if (GUILayout.Button(
+            "Import To Preview",
+            GUILayout.Height(30)))
+        {
+            ImportImageToLocalMap();
+        }
+
+        EditorGUI.EndDisabledGroup();
+
+        DrawLastConversionStatistics();
+
+        EditorGUILayout.EndVertical();
+    }
+
+    private void DrawSourceImageInformation()
+    {
+        if (sourceMapImage == null)
+        {
+            EditorGUILayout.HelpBox(
+                "Hãy chọn một PNG data-map 40x40.",
+                MessageType.Info
+            );
+
+            return;
+        }
+
+        EditorGUILayout.LabelField(
+            "Image Size",
+            $"{sourceMapImage.width} x " +
+            $"{sourceMapImage.height}"
+        );
+
+        if (sourceMapImage.width !=
+                ImageToMapConverter.RequiredWidth ||
+            sourceMapImage.height !=
+                ImageToMapConverter.RequiredHeight)
+        {
+            EditorGUILayout.HelpBox(
+                $"Ảnh phải có kích thước " +
+                $"{ImageToMapConverter.RequiredWidth}x" +
+                $"{ImageToMapConverter.RequiredHeight}.",
+                MessageType.Error
+            );
+        }
+
+        if (!sourceMapImage.isReadable)
+        {
+            EditorGUILayout.HelpBox(
+                "Texture chưa bật Read/Write Enabled.",
+                MessageType.Error
+            );
+        }
+    }
+
+    private void ImportImageToLocalMap()
+    {
+        bool converted =
+            ImageToMapConverter.TryConvert(
+                sourceMapImage,
+                importPalette,
+                matchMode,
+                colorTolerance,
+                (byte)Mathf.Clamp(
+                    alphaCutoff,
+                    0,
+                    255
+                ),
+                out ImageToMapConversionResult result,
+                out string errorMessage
+            );
+
+        if (!converted)
+        {
+            lastConversionResult = null;
+
+            EditorUtility.DisplayDialog(
+                "Image Import Failed",
+                errorMessage,
+                "OK"
+            );
+
+            Debug.LogError(
+                $"Image import failed: {errorMessage}"
+            );
+
+            return;
+        }
+
+        lastConversionResult = result;
+        localMap = result.map;
+
+        mapWidthInput = result.width;
+        mapHeightInput = result.height;
+
+        mapPreviewScroll = Vector2.zero;
+
+        Debug.Log(
+            $"Imported image: " +
+            $"{result.width}x{result.height}\n" +
+            $"Colored cells: " +
+            $"{result.coloredCellCount}\n" +
+            $"Empty cells: " +
+            $"{result.emptyCellCount}\n" +
+            $"Unknown pixels: " +
+            $"{result.unknownPixelCount}"
+        );
+
+        LogUnknownPixels(result);
+        Repaint();
+    }
+
+    private void LogUnknownPixels(
+    ImageToMapConversionResult result)
+    {
+        if (result == null ||
+            !result.HasUnknownPixels)
+        {
+            return;
+        }
+
+        const int maximumLoggedPixels = 20;
+
+        int logCount = Mathf.Min(
+            result.unknownPixels.Count,
+            maximumLoggedPixels
+        );
+
+        for (int i = 0; i < logCount; i++)
+        {
+            UnknownMapPixel unknown =
+                result.unknownPixels[i];
+
+            Debug.LogWarning(
+                $"Unknown pixel {unknown}"
+            );
+        }
+
+        if (result.unknownPixels.Count >
+            maximumLoggedPixels)
+        {
+            Debug.LogWarning(
+                $"Còn " +
+                $"{result.unknownPixels.Count - maximumLoggedPixels} " +
+                "pixel Unknown khác chưa được log."
+            );
+        }
+    }
+
+    private void DrawLastConversionStatistics()
+    {
+        if (lastConversionResult == null)
+        {
+            return;
+        }
+
+        EditorGUILayout.Space();
+
+        EditorGUILayout.LabelField(
+            "Last Import",
+            EditorStyles.boldLabel
+        );
+
+        EditorGUILayout.LabelField(
+            "Map Size",
+            $"{lastConversionResult.width}x" +
+            $"{lastConversionResult.height}"
+        );
+
+        EditorGUILayout.LabelField(
+            "Colored Cells",
+            lastConversionResult
+                .coloredCellCount
+                .ToString()
+        );
+
+        EditorGUILayout.LabelField(
+            "Empty Cells",
+            lastConversionResult
+                .emptyCellCount
+                .ToString()
+        );
+
+        EditorGUILayout.LabelField(
+            "Unknown Pixels",
+            lastConversionResult
+                .unknownPixelCount
+                .ToString()
+        );
+
+        int processedCells =
+            lastConversionResult.coloredCellCount +
+            lastConversionResult.emptyCellCount +
+            lastConversionResult.unknownPixelCount;
+
+        EditorGUILayout.LabelField(
+            "Processed",
+            $"{processedCells}/" +
+            $"{lastConversionResult.TotalCellCount}"
+        );
+    }
     private void LoadMapFromPattern()
     {
         if (string.IsNullOrWhiteSpace(currentLevel.mapPattern))
@@ -318,35 +612,34 @@ public class LevelEditorWindow : EditorWindow
     }
 
 
-    private bool IsMapToken(char c)
+ 
+
+    private int CountUnknownPixels()
     {
-        switch (c)
+        if (localMap == null)
         {
-            case 'R': 
-                return true;
-
-            case 'W': 
-                return true;
-
-            case 'P': 
-                return true;
-
-            case 'B': 
-                return true;
-
-            case 'Y': 
-                return true;
-
-            case 'G': 
-                return true;
-
-            case 'U': // Purple
-                return true;
-
-            default:
-                return false;
+            return 0;
         }
+
+        int count = 0;
+        int width = localMap.GetLength(0);
+        int height = localMap.GetLength(1);
+
+        for (int x = 0; x < width; x++)
+        {
+            for (int y = 0; y < height; y++)
+            {
+                if (localMap[x, y] ==
+                    ImageToMapConverter.UnknownToken)
+                {
+                    count++;
+                }
+            }
+        }
+
+        return count;
     }
+
     private void DrawToolbar()
     {
         EditorGUILayout.BeginHorizontal(EditorStyles.toolbar);
@@ -399,34 +692,86 @@ public class LevelEditorWindow : EditorWindow
 
     private void ApplyToLevelData()
     {
-        if (currentLevel == null)
+        if (!ValidateMapBeforeApply())
         {
             return;
         }
 
-        currentLevel.mapPattern = BuildPatternFromLocalMap();
+        Undo.RecordObject(
+            currentLevel,
+            "Apply Level Data"
+        );
+
+        string newMapPattern =
+            BuildPatternFromLocalMap();
+
+        if (string.IsNullOrWhiteSpace(newMapPattern))
+        {
+            EditorUtility.DisplayDialog(
+                "Cannot Apply",
+                "Không thể tạo mapPattern từ localMap.",
+                "OK"
+            );
+
+            return;
+        }
+
+        currentLevel.mapPattern = newMapPattern;
+
         currentLevel.holeGridPosition = holePos;
         currentLevel.mapOriginGridPosition = mapOriginPos;
 
-        currentLevel.waitingSlotGridPositions = new List<Vector2Int>(waitingSlots);
-        currentLevel.queueLaneGridPositions = new List<Vector2Int>(queueSlots);
+        currentLevel.waitingSlotGridPositions =
+            new List<Vector2Int>(waitingSlots);
 
-        currentLevel.queueCards = new List<QueueCardData>();
+        currentLevel.queueLaneGridPositions =
+            new List<Vector2Int>(queueSlots);
 
-        for (int i = 0; i < localQueueCards.Count; i++)
-        {
-            QueueCardData source = localQueueCards[i];
+        CopyQueueCardsToCurrentLevel();
 
-            QueueCardData copy = new QueueCardData();
-            copy.color = source.color;
-            copy.antCount = source.antCount;
-            copy.laneIndex = source.laneIndex;
-
-            currentLevel.queueCards.Add(copy);
-        }
+        // mapPattern vừa tạo → mapCells
+        currentLevel.GenerateMapCellsFromPattern();
 
         EditorUtility.SetDirty(currentLevel);
         AssetDatabase.SaveAssets();
+
+        Debug.Log(
+            $"{currentLevel.name} applied successfully.\n" +
+            $"Pattern size: " +
+            $"{localMap.GetLength(0)}x" +
+            $"{localMap.GetLength(1)}\n" +
+            $"Map cells: {currentLevel.mapCells.Count}",
+            currentLevel
+        );
+    }
+
+    private void CopyQueueCardsToCurrentLevel()
+    {
+        currentLevel.queueCards =
+            new List<QueueCardData>();
+
+        for (int i = 0;
+             i < localQueueCards.Count;
+             i++)
+        {
+            QueueCardData source =
+                localQueueCards[i];
+
+            if (source == null)
+            {
+                continue;
+            }
+
+            QueueCardData copy =
+                new QueueCardData
+                {
+                    color = source.color,
+                    antCount = source.antCount,
+                    laneIndex = source.laneIndex
+                };
+
+            currentLevel.queueCards.Add(copy);
+        }
     }
 
     private string BuildPatternFromLocalMap()
@@ -529,6 +874,7 @@ public class LevelEditorWindow : EditorWindow
             LoadFromLevelData();
         }
         EditorGUILayout.LabelField("Map Preview", EditorStyles.boldLabel);
+        DrawImageImportPanel();
         DrawMapSizePanel();
         DrawMapGrid();
 
@@ -571,13 +917,68 @@ public class LevelEditorWindow : EditorWindow
     {
         if (localMap == null)
         {
-            EditorGUILayout.HelpBox("Local map is null.", MessageType.Info);
+            EditorGUILayout.HelpBox(
+                "Chưa có map để preview. " +
+                "Hãy chọn PNG và bấm Import To Preview.",
+                MessageType.Info
+            );
+
             return;
         }
 
         int width = localMap.GetLength(0);
         int height = localMap.GetLength(1);
-        float cellSize = 24f;
+
+        EditorGUILayout.BeginHorizontal();
+
+        EditorGUILayout.LabelField(
+            $"Map Preview: {width}x{height}",
+            EditorStyles.boldLabel
+        );
+
+        GUILayout.FlexibleSpace();
+
+        EditorGUILayout.LabelField(
+            $"Cells: {width * height}",
+            GUILayout.Width(90)
+        );
+
+        EditorGUILayout.EndHorizontal();
+
+        previewCellSize = EditorGUILayout.Slider(
+            "Cell Size",
+            previewCellSize,
+            14f,
+            32f
+        );
+
+        int unknownCount = CountUnknownPixels();
+
+        if (unknownCount > 0)
+        {
+            EditorGUILayout.HelpBox(
+                $"Map còn {unknownCount} pixel Unknown. " +
+                "Hãy sửa các ô màu magenta có dấu ?.",
+                MessageType.Warning
+            );
+        }
+
+        float contentWidth =
+            width * (previewCellSize + 2f) + 20f;
+
+        float contentHeight =
+            height * (previewCellSize + 2f) + 20f;
+
+        mapPreviewScroll = EditorGUILayout.BeginScrollView(
+            mapPreviewScroll,
+            true,
+            true,
+            GUILayout.Height(Mathf.Min(contentHeight + 20f, 600f))
+        );
+
+        EditorGUILayout.BeginVertical(
+            GUILayout.Width(contentWidth)
+        );
 
         for (int y = height - 1; y >= 0; y--)
         {
@@ -585,53 +986,154 @@ public class LevelEditorWindow : EditorWindow
 
             for (int x = 0; x < width; x++)
             {
-                char cell = localMap[x, y];
-
-                GUIStyle cellStyle = new GUIStyle(GUI.skin.button);
-                cellStyle.normal.textColor = Color.white;
-                cellStyle.alignment = TextAnchor.MiddleCenter;
-
-                Color oldColor = GUI.backgroundColor;
-                GUI.backgroundColor = GetCellColor(cell);
-
+                char token = localMap[x, y];
+                Color backgroundColor = GetCellColor(token);
                 string label = GetCellLabel(x, y);
 
-                if (GUILayout.Button(label, cellStyle, GUILayout.Width(28), GUILayout.Height(28)))
+                GUIStyle cellStyle =
+                    CreateMapCellStyle(backgroundColor);
+
+                Color previousBackgroundColor =
+                    GUI.backgroundColor;
+
+                GUI.backgroundColor = backgroundColor;
+
+                if (GUILayout.Button(
+                    label,
+                    cellStyle,
+                    GUILayout.Width(previewCellSize),
+                    GUILayout.Height(previewCellSize)))
                 {
                     HandleGridClick(x, y);
                 }
 
-                GUI.backgroundColor = oldColor;
+                GUI.backgroundColor =
+                    previousBackgroundColor;
             }
 
             EditorGUILayout.EndHorizontal();
         }
+
+        EditorGUILayout.EndVertical();
+        EditorGUILayout.EndScrollView();
+    }
+
+    private bool ValidateMapBeforeApply()
+    {
+        if (currentLevel == null)
+        {
+            EditorUtility.DisplayDialog(
+                "Cannot Apply",
+                "Hãy chọn một LevelData trước.",
+                "OK"
+            );
+
+            return false;
+        }
+
+        if (localMap == null)
+        {
+            EditorUtility.DisplayDialog(
+                "Cannot Apply",
+                "Chưa có dữ liệu map để lưu.",
+                "OK"
+            );
+
+            return false;
+        }
+
+        int unknownCount = CountUnknownPixels();
+
+        if (unknownCount > 0)
+        {
+            EditorUtility.DisplayDialog(
+                "Cannot Apply",
+                $"Map còn {unknownCount} pixel Unknown.\n\n" +
+                "Hãy sửa các ô magenta có dấu ? trước khi Apply.",
+                "OK"
+            );
+
+            return false;
+        }
+
+        return true;
+    }
+
+    private GUIStyle CreateMapCellStyle(
+    Color backgroundColor)
+    {
+        GUIStyle style = new GUIStyle(GUI.skin.button);
+
+        style.alignment = TextAnchor.MiddleCenter;
+        style.fontSize = previewCellSize >= 20f ? 10 : 8;
+        style.fontStyle = FontStyle.Bold;
+        style.padding = new RectOffset(0, 0, 0, 0);
+        style.margin = new RectOffset(1, 1, 1, 1);
+
+        Color textColor =
+            GetContrastingTextColor(backgroundColor);
+
+        style.normal.textColor = textColor;
+        style.hover.textColor = textColor;
+        style.active.textColor = textColor;
+        style.focused.textColor = textColor;
+
+        return style;
     }
 
     private string GetCellLabel(int x, int y)
     {
-        Vector2Int pos = new Vector2Int(x, y) + mapOriginPos;
+        Vector2Int worldGridPosition =
+            new Vector2Int(x, y) + mapOriginPos;
 
-        if (pos == holePos)
+        if (worldGridPosition == holePos)
+        {
             return "H";
+        }
 
         for (int i = 0; i < waitingSlots.Count; i++)
         {
-            if (waitingSlots[i] == pos)
+            if (waitingSlots[i] == worldGridPosition)
+            {
                 return "W" + i;
+            }
         }
 
         for (int i = 0; i < queueSlots.Count; i++)
         {
-            if (queueSlots[i] == pos)
+            if (queueSlots[i] == worldGridPosition)
+            {
                 return "Q" + i;
+            }
         }
 
-        return localMap[x, y] == '.' ? "" : localMap[x, y].ToString();
+        char token = localMap[x, y];
+
+        if (token == ImageToMapConverter.EmptyToken)
+        {
+            return string.Empty;
+        }
+
+        return token.ToString();
+    }
+
+    private Color GetContrastingTextColor(Color backgroundColor)
+    {
+        float luminance =
+            backgroundColor.r * 0.299f +
+            backgroundColor.g * 0.587f +
+            backgroundColor.b * 0.114f;
+
+        return luminance > 0.6f
+            ? Color.black
+            : Color.white;
     }
 
     private void HandleGridClick(int x, int y)
     {
+        Vector2Int worldGridPosition =
+            new Vector2Int(x, y) + mapOriginPos;
+
         switch (currentMode)
         {
             case EditMode.PaintMap:
@@ -639,21 +1141,27 @@ public class LevelEditorWindow : EditorWindow
                 break;
 
             case EditMode.EditHole:
-                holePos = new Vector2Int(x, y);
+                holePos = worldGridPosition;
                 break;
 
             case EditMode.EditWaitingSlot:
-                if (selectedWaitingIndex >= 0 && selectedWaitingIndex < waitingSlots.Count)
+                if (selectedWaitingIndex >= 0 &&
+                    selectedWaitingIndex < waitingSlots.Count)
                 {
-                    waitingSlots[selectedWaitingIndex] = new Vector2Int(x, y);
+                    waitingSlots[selectedWaitingIndex] =
+                        worldGridPosition;
                 }
+
                 break;
 
             case EditMode.EditQueueLane:
-                if (selectedQueueIndex >= 0 && selectedQueueIndex < queueSlots.Count)
+                if (selectedQueueIndex >= 0 &&
+                    selectedQueueIndex < queueSlots.Count)
                 {
-                    queueSlots[selectedQueueIndex] = new Vector2Int(x, y);
+                    queueSlots[selectedQueueIndex] =
+                        worldGridPosition;
                 }
+
                 break;
         }
 
@@ -685,6 +1193,27 @@ public class LevelEditorWindow : EditorWindow
             case BrushType.Purple:
                 return 'U';
 
+            case BrushType.Cyan:
+                return 'C';
+
+            case BrushType.DarkBlue:
+                return 'D';
+
+            case BrushType.Orange:
+                return 'O';
+
+            case BrushType.Brown:
+                return 'N';
+
+            case BrushType.Gray:
+                return 'A';
+
+            case BrushType.Black:
+                return 'K';
+
+            case BrushType.Beige:
+                return 'E';
+
             case BrushType.Empty:
             default:
                 return '.';
@@ -714,13 +1243,25 @@ public class LevelEditorWindow : EditorWindow
         }
     }
 
-    private Color GetCellColor(char c)
+    private Color GetCellColor(char token)
     {
-        if (MapColorTokenUtility.TryGetColorFromToken(c, out AntColor color))
+        if (token == ImageToMapConverter.UnknownToken)
+        {
+            return new Color32(255, 0, 255, 255);
+        }
+
+        if (token == ImageToMapConverter.EmptyToken)
+        {
+            return new Color32(45, 45, 45, 255);
+        }
+
+        if (MapColorTokenUtility.TryGetColorFromToken(
+            token,
+            out AntColor color))
         {
             return MapColorTokenUtility.GetDisplayColor(color);
         }
 
-        return new UnityEngine.Color(0.2f, 0.2f, 0.2f);
+        return new Color32(255, 0, 255, 255);
     }
 }

@@ -182,9 +182,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b8ae17756d77bb04dad524c48dc9fa5e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  moveSpeed: 4
+  moveSpeed: 5
   spriteRenderer: {fileID: 4893629589497183656}
   carriedBlockVisual: {fileID: 2707897507134306196}
   mapManager: {fileID: 0}
-  avoidanceRadius: 0.45
+  avoidanceRadius: 0
   avoidanceStrength: 0

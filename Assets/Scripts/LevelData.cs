@@ -4,6 +4,9 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "LevelData", menuName = "Game/Level Data")]
 public class LevelData : ScriptableObject
 {
+    [Header("Import Metadata")]
+    public string levelId;
+    public int levelOrder;
     public int gridWidth;
     public int gridHeight;
     public float cellSize;
@@ -55,8 +58,8 @@ public class LevelData : ScriptableObject
 
                 mapCells.Add(new MapCellData
                 {
-                    x = x + mapOriginGridPosition.x,
-                    y = y + mapOriginGridPosition.y,
+                    x = x,
+                    y = y,
                     color = color
                 });
             }
@@ -67,70 +70,45 @@ public class LevelData : ScriptableObject
     [ContextMenu("Validate Queue And Map Color Counts")]
     public void ValidateQueueAndMapColorCounts()
     {
-        int queueRed = 0;
-        int queueWhite = 0;
-        int queuePink = 0;
+        Dictionary<AntColor, int> queueCounts =
+            new Dictionary<AntColor, int>();
 
-        int mapRed = 0;
-        int mapWhite = 0;
-        int mapPink = 0;
+        Dictionary<AntColor, int> mapCounts =
+            new Dictionary<AntColor, int>();
 
-        foreach (var card in queueCards)
+        foreach (AntColor color in System.Enum.GetValues(typeof(AntColor)))
         {
-            if (card == null) continue;
-
-            switch (card.color)
-            {
-                case AntColor.Red:
-                    queueRed += card.antCount;
-                    break;
-
-                case AntColor.White:
-                    queueWhite += card.antCount;
-                    break;
-
-                case AntColor.Pink:
-                    queuePink += card.antCount;
-                    break;
-            }
+            queueCounts[color] = 0;
+            mapCounts[color] = 0;
         }
 
-        foreach (var cell in mapCells)
+        foreach (QueueCardData card in queueCards)
         {
-            if (cell == null) continue;
-
-            switch (cell.color)
+            if (card == null)
             {
-                case AntColor.Red:
-                    mapRed++;
-                    break;
-
-                case AntColor.White:
-                    mapWhite++;
-                    break;
-
-                case AntColor.Pink:
-                    mapPink++;
-                    break;
+                continue;
             }
+
+            queueCounts[card.color] += card.antCount;
         }
 
-        Debug.Log("=== Queue Counts ===");
-        Debug.Log("Red: " + queueRed);
-        Debug.Log("White: " + queueWhite);
-        Debug.Log("Pink: " + queuePink);
+        foreach (MapCellData cell in mapCells)
+        {
+            if (cell == null)
+            {
+                continue;
+            }
 
-        Debug.Log("=== Map Counts ===");
-        Debug.Log("Red: " + mapRed);
-        Debug.Log("White: " + mapWhite);
-        Debug.Log("Pink: " + mapPink);
+            mapCounts[cell.color]++;
+        }
 
-        Debug.Log("=== Compare ===");
-        Debug.Log("Red Match: " + (queueRed == mapRed));
-        Debug.Log("White Match: " + (queueWhite == mapWhite));
-        Debug.Log("Pink Match: " + (queuePink == mapPink));
-
-        Debug.Log("Queue Total: " + (queueRed + queueWhite + queuePink));
-        Debug.Log("Map Total: " + (mapRed + mapWhite + mapPink));
+        foreach (AntColor color in System.Enum.GetValues(typeof(AntColor)))
+        {
+            Debug.Log(
+                $"{color}: Queue={queueCounts[color]}, " +
+                $"Map={mapCounts[color]}, " +
+                $"Match={queueCounts[color] == mapCounts[color]}"
+            );
+        }
     }
 }

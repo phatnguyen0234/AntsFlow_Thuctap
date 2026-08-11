@@ -57,7 +57,7 @@ public class GameController : MonoBehaviour
     {
         if (levelBuilder == null)
         {
-            Debug.LogWarning("GameController: levelBuilder is null.");
+        //    Debug.LogWarning("GameController: levelBuilder is null.");
             return;
         }
 
@@ -69,7 +69,7 @@ public class GameController : MonoBehaviour
     {
         if (levelBuilder == null)
         {
-            Debug.LogWarning("GameController: levelBuilder is null.");
+      //      Debug.LogWarning("GameController: levelBuilder is null.");
             return;
         }
 
@@ -115,7 +115,7 @@ public class GameController : MonoBehaviour
     private void HandleWin()
     {
         isGameEnded = true;
-        Debug.Log("WIN");
+      //  Debug.Log("WIN");
 
         if(winPanel != null) winPanel.SetActive(true);
     }
@@ -123,7 +123,7 @@ public class GameController : MonoBehaviour
     private void HandleLose()
     {
         isGameEnded = true;
-        Debug.Log("LOSE");
+      //  Debug.Log("LOSE");
 
         if(losePanel != null) losePanel.SetActive(true);
     }
@@ -142,23 +142,13 @@ public class GameController : MonoBehaviour
     private bool IsLose()
     {
         if (!mapManager.HasAnyBlockCell())
+        {
             return false;
+        }
 
         if (activeAntCountGlobal > 0)
-            return false;
-
-        List<Card> waitingCards = waitingSlot.GetCards();
-
-        for (int i = 0; i < waitingCards.Count; i++)
         {
-            Card card = waitingCards[i];
-            if (card == null) continue;
-            if (!card.HasAnt()) continue;
-
-            if (mapManager.HasAnyCellForColor(card.Color))
-            {
-                return false;
-            }
+            return false;
         }
 
         if (waitingSlot.HasFreeSlot())
@@ -166,27 +156,97 @@ public class GameController : MonoBehaviour
             return false;
         }
 
+        if (CanAnyWaitingCardMakeProgress())
+        {
+            return false;
+        }
+
         return true;
+    }
+
+    private bool CanAnyWaitingCardMakeProgress()
+    {
+        if (waitingSlot == null || mapManager == null || holeTarget == null)
+        {
+            return false;
+        }
+
+        List<Card> waitingCards = waitingSlot.GetCards();
+
+        for (int cardIndex = 0; cardIndex < waitingCards.Count; cardIndex++)
+        {
+            Card card = waitingCards[cardIndex];
+
+            if (card == null || !card.HasAnt())
+            {
+                continue;
+            }
+
+            Vector3 spawnPosition = card.transform.position + Vector3.up;
+
+            List<BlockCell> availableCells = mapManager.GetAvailableCellsByColor(card.Color);
+
+            for (int cellIndex = 0; cellIndex < availableCells.Count; cellIndex++)
+            {
+                BlockCell cell = availableCells[cellIndex];
+
+                if (cell == null)
+                {
+                    continue;
+                }
+
+                List<GridNode> pathToCell = mapManager.FindPath(spawnPosition,cell.transform.position);
+
+                if (pathToCell == null || pathToCell.Count == 0)
+                {
+                    continue;
+                }
+
+                List<GridNode> pathToHole = mapManager.FindPath(cell.transform.position,holeTarget.position);
+
+                if (pathToHole == null || pathToHole.Count == 0)
+                {
+                    continue;
+                }
+
+               
+                return true;
+            }
+        }
+
+        return false;
     }
     public void OnCardClicked(Card card)
     {
-        if (card == null) return;
+        if (!queueManager.CanTakeCard(card))
+        {
+            return;
+        }
 
-        if (!queueManager.CanTakeCard(card)) return;
+        if (!waitingSlot.HasFreeSlot())
+        {
+            return;
+        }
 
-        if (!waitingSlot.HasFreeSlot()) return;
+        bool taken = queueManager.TryTakeCard(card);
 
-        queueManager.TryTakeCard(card);
+        if (!taken)
+        {
+            return;
+        }
+
         waitingSlot.AddCard(card);
         StartCoroutine(StartCardRoutine(card));
+      //  RequestCheckGameState();
     }
 
     public IEnumerator StartCardRoutine(Card card)
     {
         if (card == null) yield break;
         int activeAntCount = 0;
-        while (card != null && card.HasAnt())
+        while (!isGameEnded && card != null && card.HasAnt())
         {
+            bool spawnedAny = false;
             List<BlockCell> targetCells = mapManager.ReserveCellsForSwarm(
                 card.Color,
                 card.transform.position,
@@ -199,7 +259,7 @@ public class GameController : MonoBehaviour
                 break;
             }
 
-          //  int activeAntCount = 0;
+           
             Vector2 baseSpawnPos = (Vector2)card.transform.position + new Vector2(0f, 1f);
 
             for (int i = 0; i < targetCells.Count; i++)
@@ -209,13 +269,13 @@ public class GameController : MonoBehaviour
 
                 if (i > 0)
                 {
-                    yield return new WaitForSeconds(0.2f);
+                    yield return new WaitForSeconds(0.1f);
                 }
 
                 List<GridNode> pathToCell = mapManager.FindPath(baseSpawnPos, targetCell.transform.position);
                 if (pathToCell == null || pathToCell.Count == 0)
                 {
-                    Debug.Log("No path found to target cell: " + targetCell.name);
+          //          Debug.Log("No path found to target cell: " + targetCell.name);
                     targetCell.Unreserve();
                     continue;
                 }
@@ -225,6 +285,7 @@ public class GameController : MonoBehaviour
                 List<GridNode> pathToHole = mapManager.FindPath(targetCell.transform.position, holeTarget.position);
                 if (pathToHole == null || pathToHole.Count == 0)
                 {
+                    targetCell.Unreserve();
                     continue;
                 }
 
@@ -248,6 +309,8 @@ public class GameController : MonoBehaviour
                 activeAntCount++;
                 activeAntCountGlobal++;
 
+                spawnedAny = true;
+
                 currentAnt.PlayTask(baseSpawnPos, worldPathToCell, worldPathToHole, currentTargetCell, () =>
                 {
                     activeAntCount--;
@@ -256,9 +319,20 @@ public class GameController : MonoBehaviour
                     RequestCheckGameState();
                     //   activeAntCount--;
                 });
+               // yield return new WaitForSeconds(0.2f);
             }
 
+            if (!spawnedAny)
+            {
+                RequestCheckGameState();
+
+                yield return new WaitForSeconds(0.2f);
+
+               
+                continue;
+            }
             yield return null;
         }
+    //    RequestCheckGameState();
     }
 }
