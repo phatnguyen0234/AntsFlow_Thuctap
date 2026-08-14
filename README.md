@@ -45,7 +45,10 @@ The project is organized into the following main components:
 
 ### Board At Level Start
 
-![Board at level start](docs/images/gameplay-board.png)
+| Board 1 | Board 2 |
+| --- | --- |
+| ![Board at level start 1](docs/images/gameplay-board-start-1.png) | ![Board at level start 2](docs/images/gameplay-board-start-2.png) |
+| ![Board at level start 3](docs/images/gameplay-board-start-3.png) | ![Board at level start 4](docs/images/gameplay-board-start-4.png) |
 
 ### Ants Moving Toward Target Cells
 
