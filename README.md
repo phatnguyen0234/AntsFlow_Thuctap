@@ -1,88 +1,88 @@
 # AntsFlow2D
 
-**AntsFlow2D** là game puzzle 2D được phát triển bằng Unity. Người chơi chọn các thẻ kiến để điều phối đàn kiến có màu tương ứng đến những ô mục tiêu trên bản đồ, rồi trở về tổ. Thứ tự chọn thẻ quyết định liệu bạn có thể dọn sạch toàn bộ bản đồ hay không.
+**AntsFlow2D** is a 2D puzzle game developed in Unity. The player selects ant cards to command matching ant groups toward target cells on the board, then sends them back to the nest. The order in which cards are chosen determines whether the player can clear the entire map efficiently.
 
 ---
 
-## Tính năng
+## Features
 
-- Gameplay giải đố theo màu sắc: mỗi thẻ triệu hồi một số lượng kiến mang màu tương ứng.
-- Kiến tự tìm đường trên lưới để đến ô đích cùng màu, sau đó tiếp tục di chuyển về tổ.
-- Hệ thống hàng đợi nhiều làn; chỉ thẻ ở đầu mỗi làn được phép chọn.
-- Giới hạn ô chờ tạo thêm yếu tố chiến thuật khi chọn thẻ.
-- Điều kiện thắng/thua rõ ràng: dọn hết các ô mục tiêu để thắng; hết chỗ chờ và không còn nước đi hợp lệ thì thua.
-- Hỗ trợ khởi động lại màn chơi và chuyển sang màn tiếp theo.
-- Tái sử dụng đối tượng kiến bằng object pool để giảm số lần tạo/hủy trong lúc chơi.
+- Color-based puzzle gameplay: each card summons a group of ants with a matching color.
+- Ants automatically find paths on the grid to target cells of the same color, then continue moving back to the nest.
+- Multi-lane queue system: only the front card of each lane can be selected at a time.
+- Limited waiting slots add an extra layer of strategy when choosing cards.
+- Clear win/lose conditions: clear all target cells to win; run out of valid moves and available waiting space to lose.
+- Supports level restart and progression to the next level.
+- Reuses ant objects through an object pool to reduce runtime instantiation and destruction.
 
-## Công nghệ
+## Technology
 
 - `Unity 2022.3.62f3`
 - `C#`
 - `TextMeshPro`
-- Dữ liệu level bằng `ScriptableObject` và JSON
-- Thuật toán tìm đường A* trên grid 2D
+- Level data stored with `ScriptableObject` and JSON
+- A* pathfinding on a 2D grid
 
-## Kiến trúc
+## Architecture
 
-Dự án được chia thành các thành phần chính:
+The project is organized into the following main components:
 
-- `LevelBuilder`: nạp level hiện tại, dựng bản đồ và hàng đợi thẻ.
-- `LevelCatalog` / `LevelData`: lưu danh sách level và cấu hình grid, ô mục tiêu, vị trí tổ, ô chờ, thẻ.
-- `MapManager` / `GridNode`: quản lý grid, các ô mục tiêu và tìm đường A*.
-- `QueueManager` / `QueueLane`: tạo, hiển thị và kiểm soát thẻ ở đầu hàng đợi.
-- `GameController`: xử lý lượt chọn thẻ, trạng thái thắng/thua, chơi lại và qua màn.
-- `Ant` / `AntPool`: điều khiển kiến di chuyển và tái sử dụng đối tượng kiến.
-- `BlockCell`: biểu diễn ô mục tiêu theo màu và trạng thái đã được kiến xử lý.
+- `LevelBuilder`: loads the current level and builds the board and ant-card queue.
+- `LevelCatalog` / `LevelData`: stores the level list, grid configuration, target cells, nest position, waiting slots, and queue data.
+- `MapManager` / `GridNode`: manages the grid, target cells, and A* pathfinding.
+- `QueueManager` / `QueueLane`: creates, displays, and controls the front cards in each queue lane.
+- `GameController`: handles card selection flow, win/lose state, restart, and level progression.
+- `Ant` / `AntPool`: controls ant movement and reuses ant objects.
+- `BlockCell`: represents color-based target cells and their processed state.
 
-## Cách chơi
+## How To Play
 
-1. Quan sát màu của các ô trên bản đồ và các thẻ kiến đang ở đầu hàng đợi.
-2. Nhấn một thẻ để đưa thẻ vào ô chờ và thả đàn kiến tương ứng.
-3. Kiến sẽ đi đến các ô mục tiêu cùng màu rồi trở về tổ.
-4. Chọn thứ tự thẻ hợp lý để không làm đầy ô chờ và dọn hết tất cả ô mục tiêu.
+1. Observe the colors of the target cells on the board and the ant cards at the front of each queue lane.
+2. Click a card to move it into a waiting slot and release the corresponding ant group.
+3. Ants move toward target cells of the same color and then return to the nest.
+4. Choose the card order carefully so the waiting slots do not fill up before all target cells are cleared.
 
-## Hình ảnh minh hoạ
+## Gameplay Screenshots
 
-### Board khi bắt đầu màn chơi
+### Board At Level Start
 
-![Board khi bắt đầu màn chơi](docs/images/gameplay-board.png)
+![Board at level start](docs/images/gameplay-board.png)
 
-### Kiến đang di chuyển đến các ô mục tiêu
+### Ants Moving Toward Target Cells
 
-![Kiến đang di chuyển đến các ô mục tiêu](docs/images/gameplay-action.png)
+![Ants moving toward target cells](docs/images/gameplay-action.png)
 
-### Hoàn thành level
+### Level Completion
 
-![Màn hình chuyển level](docs/images/next-level.png)
+![Level completion screen](docs/images/next-level.png)
 
-## Web thiết kế level
+## Web Level Editor
 
-Web editor hỗ trợ tô map từ ảnh PNG, thiết lập hàng đợi thẻ kiến, xem trước gameplay và kiểm tra tính hợp lệ của level trước khi import vào Unity.
+The web editor supports painting maps from PNG images, configuring ant-card queues, previewing gameplay flow, and validating level data before importing it into Unity.
 
-### Thiết kế map
+### Map Editing
 
-![Giao diện thiết kế map](docs/images/level-editor-map.png)
+![Map editing interface](docs/images/level-editor-map.png)
 
-### Xem trước gameplay
+### Gameplay Preview
 
-![Giao diện xem trước gameplay](docs/images/level-editor-gameplay-preview.png)
+![Gameplay preview interface](docs/images/level-editor-gameplay-preview.png)
 
-### Chỉnh sửa hàng đợi thẻ
+### Queue Editing
 
-![Giao diện chỉnh sửa hàng đợi](docs/images/level-editor-queue.png)
+![Queue editing interface](docs/images/level-editor-queue.png)
 
-### Kiểm tra tính hợp lệ của level
+### Level Validation
 
-![Kết quả kiểm tra level hợp lệ](docs/images/level-editor-validation.png)
+![Level validation results](docs/images/level-editor-validation.png)
 
-## Mở dự án
+## Open The Project
 
-1. Cài đặt Unity Hub và Unity `2022.3.62f3`.
-2. Clone repository:
+1. Install Unity Hub and Unity `2022.3.62f3`.
+2. Clone the repository:
 
    ```bash
-   git clone https://github.com/phatnguyen0234/AntsFlow.git
+   git clone https://github.com/phatnguyen0234/AntsFlow_Thuctap.git
    ```
 
-3. Mở thư mục dự án bằng Unity Hub.
-4. Mở scene trong `Assets/Scenes` và nhấn **Play** để chạy game.
+3. Open the project folder with Unity Hub.
+4. Open a scene inside `Assets/Scenes` and press **Play** to run the game.
