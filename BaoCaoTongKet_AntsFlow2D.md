@@ -1,151 +1,151 @@
-BAO CAO TONG KET DU AN ANTSFLOW2D
+FINAL PROJECT REPORT FOR ANTSFLOW2D
 
-- Ten du an: AntsFlow2D
-- Nen tang phat trien: Unity 2D
-- Ngon ngu lap trinh chinh: C#
-- Cong cu mo rong: React + TypeScript + Vite cho level editor ngoai Unity
-- Thoi diem tong hop: 14/08/2026
+- Project name: AntsFlow2D
+- Development platform: Unity 2D
+- Main programming language: C#
+- Extended tools: React + TypeScript + Vite for the external level editor
+- Report date: August 14, 2026
 - Repository: https://github.com/phatnguyen0234/AntsFlow_Thuctap
 
-1. Tong quan de tai
+1. Project Overview
 
-AntsFlow2D la mot game giai do 2D duoc xay dung tren Unity. Nguoi choi thao tac cac the kien theo tung mau sac, dua kien tu hang doi vao o cho, sau do kien di chuyen theo duong tim duoc den cac khoi cung mau tren ban do, xu ly khoi muc tieu va mang ve dich cuoi. Du an huong toi viec xay dung mot gameplay de hieu, co tinh chien luoc, de mo rong level, dong thoi co he thong cong cu ho tro tao noi dung nhanh hon trong qua trinh phat trien.
+AntsFlow2D is a 2D puzzle game developed in Unity. The player interacts with ant cards of different colors, moves cards from the queue into waiting slots, and then lets ants travel along valid paths to matching colored blocks on the board, process those targets, and carry them back to the destination point. The project is designed to create gameplay that is easy to understand, strategic to play, expandable in terms of level content, and supported by tooling that speeds up content production during development.
 
-2. Muc tieu du an
+2. Project Objectives
 
-- Xay dung mot game giai do 2D co gameplay ro rang va de tuong tac.
-- To chuc source code theo huong de mo rong va de bao tri.
-- Tach biet du lieu level khoi runtime gameplay.
-- Ho tro nhieu cach tao level, bao gom tao thu cong, import tu anh va import tu JSON.
-- Xay dung nen tang cho viec phat trien them level, giao dien, cong cu va noi dung trong tuong lai.
+- Build a 2D puzzle game with clear and interactive gameplay.
+- Organize the source code in a way that supports maintenance and future expansion.
+- Separate level data from runtime gameplay logic.
+- Support multiple level creation workflows, including manual editing, image import, and JSON import.
+- Create a technical foundation for expanding levels, user interface, tools, and game content in future stages.
 
-3. Cong nghe va cong cu su dung
+3. Technologies and Tools Used
 
 - Unity 2022.3 LTS
 - C#
-- ScriptableObject de quan ly du lieu level
-- Unity Editor scripting de xay dung cong cu tao va import level
-- JSON level pipeline de doc, validate va tao LevelData asset
-- React, TypeScript va Vite de chuan bi cho standalone level editor
-- Git va GitHub de quan ly ma nguon va tai lieu bao cao
+- ScriptableObject for level data management
+- Unity Editor scripting for level creation and import tools
+- A JSON level pipeline for reading, validating, and generating `LevelData` assets
+- React, TypeScript, and Vite for preparing a standalone level editor
+- Git and GitHub for source control and project documentation
 
-4. Mo ta gameplay
+4. Gameplay Description
 
-Gameplay cua AntsFlow2D tap trung vao co che thao tac theo mau:
+The gameplay of AntsFlow2D focuses on color-based interaction:
 
-- Moi the bai dai dien cho mot nhom kien co mau va so luong xac dinh.
-- The bai duoc sap xep trong cac lane cua hang doi.
-- Nguoi choi chi co the lay the hop le o vi tri dau cua lane.
-- Khi the duoc dua vao waiting slot, kien se duoc sinh ra lan luot.
-- Moi con kien tim duong den khoi muc tieu cung mau tren ban do.
-- Sau khi den muc tieu, kien lay khoi va di chuyen ve dich cuoi.
-- Man choi ket thuc khi tat ca khoi da duoc xu ly hoac khi khong con nuoc di hop le.
+- Each card represents a group of ants with a specific color and quantity.
+- Cards are arranged inside queue lanes.
+- The player can only take a valid card from the front position of a lane.
+- When a card is moved into a waiting slot, ants are spawned gradually.
+- Each ant finds a path to a board target of the same color.
+- After reaching the target, the ant picks up the block and moves to the final destination.
+- A level ends when all target blocks are processed or when there are no valid moves left.
 
-Game ket hop giua quyet dinh thu tu lay the, kha nang quan ly o cho, va logic tim duong tren luoi 2D.
+The game combines decision-making on card order, waiting-slot management, and pathfinding logic on a 2D grid.
 
-5. Kien truc he thong
+5. System Architecture
 
-He thong hien tai duoc to chuc thanh 4 nhom chinh:
+The current system is organized into four main groups:
 
-5.1. Nhom gameplay runtime
+5.1. Runtime gameplay group
 
-- `GameController`: dieu phoi luong gameplay, xu ly thao tac chon the, kiem tra trang thai thang thua, reset level va chuyen level.
-- `QueueManager`: quan ly toan bo he thong hang doi, nhom card theo tung lane va cap nhat kha nang tuong tac.
-- `QueueLane`: quan ly du lieu logic va card hien thi trong tung lane, ho tro visible card va thao tac lay front card.
-- `WaitingSlot`: quan ly cac the da duoc dua vao khu cho tam thoi.
-- `Card`: bieu dien the kien, hien thi mau sac va so luong kien.
-- `Ant`: dieu khien tung don vi kien di chuyen tren map, xu ly waypoint va mang khoi ve dich.
-- `AntPool`: tai su dung doi tuong kien de giam chi phi tao huy lien tuc.
-- `BlockCell`: bieu dien khoi muc tieu theo mau tren ban do.
-- `MapManager`: xay dung luoi, chuyen doi toa do, dat block, tim duong, reserve muc tieu va cap nhat node sau khi khoi bi xu ly.
+- `GameController`: orchestrates gameplay flow, handles card interactions, checks win/lose states, resets levels, and advances levels.
+- `QueueManager`: manages the full queue system, groups cards by lane, and updates interaction availability.
+- `QueueLane`: manages logical queue data and visible cards inside each lane, including front-card interaction.
+- `WaitingSlot`: manages cards that are moved into temporary holding slots.
+- `Card`: represents ant cards and displays both color and ant count.
+- `Ant`: controls individual ant movement on the map, waypoint handling, and carrying blocks back to the destination.
+- `AntPool`: reuses ant objects to reduce repeated instantiation and destruction.
+- `BlockCell`: represents colored target blocks on the board.
+- `MapManager`: builds the grid, converts coordinates, places blocks, performs pathfinding, reserves targets, and updates nodes after block removal.
 
-5.2. Nhom du lieu va quan ly level
+5.2. Data and level management group
 
-- `LevelData`: luu du lieu man choi gom grid, hole, waiting slot, queue lane, queue card, map cell va map pattern.
-- `LevelCatalog`: danh sach cac level duoc su dung trong runtime.
-- `LevelBuilder`: nap level hien tai, dung map, queue va layout theo du lieu level.
-- `MapCellData` va `QueueCardData`: cac cau truc du lieu nho cho map va queue.
-- `MapColorTokenUtility`: trung tam chuyen doi token, mau va display color cho tat ca cac loai ant color.
+- `LevelData`: stores level data including grid settings, hole position, waiting slots, queue lanes, queue cards, map cells, and map pattern.
+- `LevelCatalog`: stores the list of levels used at runtime.
+- `LevelBuilder`: loads the active level and applies map, queue, and layout data.
+- `MapCellData` and `QueueCardData`: lightweight data structures for board and queue content.
+- `MapColorTokenUtility`: central utility for converting tokens, colors, and display colors for all supported ant colors.
 
-5.3. Nhom cong cu editor trong Unity
+5.3. Unity Editor tools group
 
-- `LevelEditorWindow`: custom editor de chinh sua level bang preview map, queue, waiting slot, lane va layout.
-- `ImageToMapConverter`: import map tu PNG 40x40, doc pixel, match mau, dem so o colored, empty va unknown.
-- `MapImportPalette`: bang quy doi mau anh sang mau trong game.
-- `LevelJsonImporter`: import file JSON level thu cong tu menu editor.
-- `LevelJsonAutoImporter`: tu dong import khi file JSON duoc them hoac cap nhat trong thu muc quy dinh.
-- `LevelDataAssetWriter`: tao hoac cap nhat `LevelData.asset` tu du lieu da duoc validate va convert.
+- `LevelEditorWindow`: custom Unity Editor window for editing levels through map preview, queue settings, waiting slots, lane positions, and layout controls.
+- `ImageToMapConverter`: imports a 40x40 PNG map, reads pixels, matches colors, and counts colored, empty, and unknown cells.
+- `MapImportPalette`: maps image colors to in-game ant colors.
+- `LevelJsonImporter`: imports level JSON files manually through the Unity Editor menu.
+- `LevelJsonAutoImporter`: automatically imports JSON files when they are added or updated inside the target folder.
+- `LevelDataAssetWriter`: creates or updates `LevelData` assets from validated and converted input data.
 
-5.4. Nhom cong cu level editor ngoai Unity
+5.4. External level editor group
 
-Thu muc `ant-level-editor` la nen tang cho mot standalone level editor:
+The `ant-level-editor` folder is the foundation for a standalone level editor:
 
-- Su dung React, TypeScript va Vite.
-- Co cac module cho queue editor, grid canvas, gameplay preview, validation panel va level JSON I/O.
-- Ho tro huong phat trien tao level ben ngoai Unity, sau do dua nguoc tro lai pipeline cua du an.
+- Built with React, TypeScript, and Vite.
+- Includes modules for queue editing, grid canvas rendering, gameplay preview, validation panels, and level JSON I/O.
+- Supports the direction of creating levels outside Unity and then feeding them back into the project pipeline.
 
-6. Quy trinh du lieu level
+6. Level Data Workflow
 
-Du an hien tai ho tro nhieu cach lam level:
+The project currently supports multiple level-authoring methods:
 
-6.1. Tao level truc tiep trong Unity
+6.1. Direct level creation inside Unity
 
-- Chinh sua `LevelData` thong qua custom `LevelEditorWindow`.
-- Ve map, dat hole, waiting slot, lane va queue card.
-- Chuyen preview thanh `mapPattern`, sau do sinh `mapCells`.
+- Edit `LevelData` through the custom `LevelEditorWindow`.
+- Paint the map, place the hole, configure waiting slots, queue lanes, and queue cards.
+- Convert the local preview into `mapPattern` and then generate `mapCells`.
 
-6.2. Import map tu anh PNG
+6.2. Importing maps from PNG images
 
-- Chon anh map 40x40.
-- Dung `MapImportPalette` de match mau pixel voi `AntColor`.
-- Sinh preview map va thong ke ket qua import.
-- Validate unknown pixel truoc khi apply vao `LevelData`.
+- Select a 40x40 map image.
+- Use `MapImportPalette` to match image pixels to `AntColor`.
+- Generate a preview map and import statistics.
+- Validate unknown pixels before applying the result to `LevelData`.
 
-6.3. Import level tu JSON
+6.3. Importing levels from JSON
 
-- Doc file JSON qua DTO.
-- Validate schema, grid, map, layout, queue lane va so luong mau.
-- Convert DTO thanh `LevelDefinition`.
-- Tao hoac cap nhat `LevelData.asset` trong Unity.
+- Read the JSON file into DTO structures.
+- Validate schema, grid, map, layout, queue lanes, and color counts.
+- Convert the DTO into `LevelDefinition`.
+- Create or update `LevelData.asset` in Unity.
 
-Quy trinh nay giup du an di tu mot he thong sua level thu cong sang mot pipeline du lieu co cau truc va de mo rong hon.
+This workflow allows the project to evolve from fully manual level editing into a more structured and scalable data pipeline.
 
-7. Cac chuc nang da hoan thanh
+7. Implemented Features
 
-Tinh den thoi diem tong hop, du an da dat duoc cac nhom chuc nang chinh sau:
+As of the reporting date, the project has completed the following major feature groups:
 
-7.1. Chuc nang gameplay
+7.1. Gameplay features
 
-- Co che chon card theo lane.
-- Co che waiting slot.
-- Sinh kien va di chuyen theo path.
-- Tim duong tren luoi 2D.
-- Reserve va xu ly block muc tieu theo mau.
-- Co che thang thua va chuyen level co ban.
-- Object pooling cho kien.
+- Lane-based card selection
+- Waiting slot system
+- Ant spawning and path-based movement
+- 2D grid pathfinding
+- Colored block reservation and processing
+- Basic win/lose conditions and level progression
+- Object pooling for ants
 
-7.2. Chuc nang du lieu va level
+7.2. Data and level features
 
-- Ho tro nhieu level.
-- Luu tru level bang ScriptableObject.
-- Luu map bang `mapPattern` va `mapCells`.
-- Validate so luong mau giua queue va map.
-- Quan ly level catalog de runtime su dung.
+- Support for multiple levels
+- Level storage using ScriptableObject assets
+- Map storage through both `mapPattern` and `mapCells`
+- Validation of color count consistency between queue data and map data
+- Level catalog management for runtime usage
 
-7.3. Chuc nang editor trong Unity
+7.3. Unity Editor features
 
-- Level editor co preview map.
-- Chinh sua queue, hole, waiting slot, lane position.
-- Import map tu PNG.
-- Match mau exact va nearest.
-- Canh bao unknown pixel.
-- Apply map preview vao `LevelData`.
-- Import level tu JSON.
-- Auto-import JSON thanh LevelData asset.
+- Level editor with map preview
+- Queue, hole, waiting slot, and lane position editing
+- Map import from PNG
+- Exact and nearest color matching
+- Unknown-pixel warnings
+- Applying previewed maps into `LevelData`
+- Level import from JSON
+- Automatic JSON-to-LevelData asset import
 
-7.4. Mo rong he thong mau
+7.4. Expanded color system
 
-He thong mau da duoc mo rong tu mot so mau co ban thanh tap mau lon hon:
+The project has expanded beyond the initial basic colors into a wider supported set:
 
 - Red
 - White
@@ -162,61 +162,61 @@ He thong mau da duoc mo rong tu mot so mau co ban thanh tap mau lon hon:
 - Black
 - Beige
 
-Tat ca duoc dong bo thong qua `MapColorTokenUtility` de tranh lap logic giua card, block, map va import pipeline.
+All of these are synchronized through `MapColorTokenUtility` to avoid duplicated logic across cards, blocks, maps, and import pipelines.
 
-7.5. Cong cu level editor ngoai Unity
+7.5. External level editor features
 
-- Tao scaffold cho `ant-level-editor`.
-- To chuc component va validation panel.
-- Chuan bi I/O cho JSON level.
-- Tao gameplay preview va queue preview trong level editor web.
+- Initial scaffold for `ant-level-editor`
+- Component structure and validation panels
+- JSON level I/O preparation
+- Gameplay preview and queue preview inside the web-based level editor
 
-8. Ket qua dat duoc qua cac giai doan
+8. Progress Achieved Across Development Stages
 
-Du an da tien trien qua cac giai doan ro rang:
+The project has progressed through several clear stages:
 
-- Giai doan 1: tim hieu bai toan, gameplay va kien truc source code.
-- Giai doan 2: phan tich requirement, gameplay flow, win/lose va cau truc level.
-- Giai doan 3: mo rong he thong mau, import map tu anh va cai tien level editor trong Unity.
-- Giai doan 4: xay dung JSON level pipeline, auto-import va refactor queue runtime.
-- Giai doan 5: chuan bi nen tang cho standalone level editor ben ngoai Unity.
+- Stage 1: understanding the problem domain, gameplay, and source-code structure
+- Stage 2: analyzing requirements, gameplay flow, win/lose rules, and level structure
+- Stage 3: expanding the color system, adding image-based map import, and improving the Unity level editor
+- Stage 4: building the JSON level pipeline, enabling auto-import, and refactoring the runtime queue system
+- Stage 5: preparing the foundation for an external standalone level editor
 
-Ket qua lon nhat cua du an khong chi nam o gameplay dang choi duoc, ma con o viec hinh thanh mot he thong cong cu va pipeline du lieu de tiep tuc tao noi dung nhanh hon.
+The most important result is not only that the gameplay is functional, but also that the project now has a content-production pipeline and tooling that can support faster future development.
 
-9. Cau truc thu muc source code
+9. Source Code Folder Structure
 
-Mot so thu muc quan trong trong repo:
+The most important project folders in the repository are:
 
-- `Assets/Scripts`: source code runtime gameplay.
-- `Assets/Editor`: source code editor tool trong Unity.
-- `Assets/Scripts/LevelJson`: lop du lieu, converter va validator cho JSON level.
-- `Assets/Editor/LevelJson`: importer, auto-importer va asset writer cho JSON level.
-- `Assets/Data`: level asset, palette, json data va tai nguyen map import.
-- `Assets/Scenes`: scene choi game.
-- `ProjectSettings`: cau hinh Unity project.
-- `ant-level-editor`: level editor ben ngoai Unity duoc viet bang React + TypeScript + Vite.
+- `Assets/Scripts`: runtime gameplay source code
+- `Assets/Editor`: Unity Editor tool source code
+- `Assets/Scripts/LevelJson`: data structures, converter, and validator for JSON levels
+- `Assets/Editor/LevelJson`: importer, auto-importer, and asset writer for JSON levels
+- `Assets/Data`: level assets, palettes, JSON data, and map import resources
+- `Assets/Scenes`: game scenes
+- `ProjectSettings`: Unity project configuration
+- `ant-level-editor`: external level editor built with React + TypeScript + Vite
 
-10. Kho khan va han che hien tai
+10. Current Difficulties and Limitations
 
-- Du an co nhieu module lien ket voi nhau, nen moi thay doi gameplay can kiem tra tren nhieu thanh phan.
-- Pathfinding, reserve block va waiting slot yeu cau test can than de tranh phat sinh edge case.
-- JSON import pipeline da hinh thanh, nhung van can test rong hon tren nhieu bo du lieu.
-- Standalone level editor moi o giai doan nen tang, chua phai cong cu hoan thien.
-- README hien tai van chua phan anh day du tat ca cac tien trien ky thuat moi nhat cua du an.
+- The project includes many interconnected modules, so each gameplay change must be tested across multiple components.
+- Pathfinding, block reservation, and waiting-slot logic require careful testing to avoid edge-case failures.
+- The JSON import pipeline has been established, but it still requires broader testing with more data sets.
+- The standalone level editor is still at the foundation stage and is not yet a finished production tool.
+- The current `README.md` still does not fully reflect every recent technical improvement in the project.
 
-11. Huong phat trien tiep theo
+11. Future Development Directions
 
-- Hoan thien va test day du pipeline import level tu JSON.
-- Dong bo standalone level editor voi runtime Unity mot cach tron ven hon.
-- Mo rong he thong level va bo sung them man choi moi.
-- Cai tien giao dien trong game va quy trinh level flow.
-- Tang cuong validation, debug tools va bo test cho gameplay.
-- Toi uu them cho queue system, movement va scene integration.
+- Complete and fully test the JSON-based level import pipeline
+- Improve synchronization between the standalone level editor and the Unity runtime workflow
+- Expand the level system with more playable stages
+- Improve the in-game interface and overall level flow
+- Strengthen validation, debugging tools, and gameplay testing coverage
+- Further optimize the queue system, movement behavior, and scene integration
 
-12. Danh gia tong ket
+12. Final Evaluation
 
-AntsFlow2D da phat trien tu mot prototype gameplay co ban thanh mot du an co cau truc ro rang hon, co data pipeline ro rang hon, va co cong cu ho tro tao level ngay trong Unity cung nhu ben ngoai Unity. Phan quan trong nhat cua du an hien tai la kha nang mo rong: gameplay, du lieu, level import, validation va editor tooling deu dang duoc tach thanh tung lop chuc nang de de bao tri va nang cap.
+AntsFlow2D has evolved from a basic gameplay prototype into a more structured project with a clearer data pipeline and stronger content-creation tooling, both inside Unity and outside Unity. The most important strength of the project in its current state is its extensibility: gameplay, data, level import, validation, and editor tooling are all being separated into dedicated layers that are easier to maintain and upgrade.
 
-13. Ket luan
+13. Conclusion
 
-Tinh den ngay 14/08/2026, AntsFlow2D da dat duoc mot nen tang phat trien kha day du cho mot game giai do 2D tren Unity. Du an khong chi co gameplay chinh da duoc xay dung, ma con duoc bo sung cac cong cu quan trong nhu level editor, image import, JSON import va standalone editor scaffold. Day la mot ket qua co gia tri thuc te cho qua trinh thuc tap va la co so tot de tiep tuc hoan thien thanh mot san pham day du hon trong giai doan tiep theo.
+As of August 14, 2026, AntsFlow2D has established a solid development foundation for a Unity-based 2D puzzle game. The project now includes not only the core gameplay loop, but also important supporting systems such as a level editor, image import, JSON import, and a standalone editor scaffold. This is a meaningful practical result for the internship process and a strong base for turning the project into a more complete product in the next stage of development.
