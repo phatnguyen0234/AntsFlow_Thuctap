@@ -195,7 +195,7 @@ const levelValidation =
 
   setQueueLanes(generatedLanes);
 }
-  
+
 function handlePreviewJson() {
   console.log(
     JSON.stringify(

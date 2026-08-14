@@ -19,7 +19,7 @@ export const GAMEPLAY_VISUAL = {
   cardGapPx: 10,
 
   // Vị trí tương đối của các khu vực.
-  mapTopMarginRatio: 0.04,
+  mapTopMarginRatio: 0,
   mapHoleGapCells: 3,
 
   // Tính từ đáy grid lên.

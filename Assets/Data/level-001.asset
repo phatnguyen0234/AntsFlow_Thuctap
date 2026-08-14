@@ -17,8 +17,8 @@ MonoBehaviour:
   gridWidth: 48
   gridHeight: 64
   cellSize: 0.3333
-  holeGridPosition: {x: 23, y: 18}
-  mapOriginGridPosition: {x: 4, y: 21}
+  holeGridPosition: {x: 23, y: 20}
+  mapOriginGridPosition: {x: 4, y: 23}
   waitingSlotGridPositions:
   - {x: 9, y: 15}
   - {x: 16, y: 15}
